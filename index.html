@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Let's Get to Know Each Other! — Interactive English Media (Grade X)</title>
+<meta name="description" content="Media pembelajaran interaktif Bahasa Inggris kelas X: Introducing Yourself and Others." />
+<meta name="theme-color" content="#2563eb" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ccircle cx='52' cy='52' r='14' fill='%23ffc93c'/%3E%3Ctext x='26' y='43' font-family='Segoe UI,Arial' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3EEn%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --blue:#2563eb;
+  --blue-600:#3b82f6;
+  --blue-800:#1d4ed8;
+  --blue-900:#12306e;
+  --blue-soft:#eaf2ff;
+  --blue-softer:#f4f8ff;
+  --yellow:#ffc93c;
+  --yellow-light:#ffdc6b;
+  --yellow-soft:#fff7dd;
+  --ink:#0f1e3d;
+  --muted:#5f7095;
+  --line:#e3ecff;
+  --white:#ffffff;
+  --green:#12a150;
+  --green-soft:#e6f9ee;
+  --red:#e8453c;
+  --red-soft:#ffecea;
+  --r-xl:28px;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+  --shadow-sm:0 4px 14px -6px rgba(18,48,110,.28);
+  --shadow:0 18px 40px -22px rgba(18,48,110,.45);
+  --shadow-lg:0 30px 60px -30px rgba(18,48,110,.55);
+  --font:"Segoe UI", "Nunito", "Trebuchet MS", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background-color:#f6faff;
+  background-image:
+    radial-gradient(1000px 560px at 6% -10%, #e2edff 0%, rgba(226,237,255,0) 62%),
+    radial-gradient(900px 520px at 102% 0%, #fff4cf 0%, rgba(255,244,207,0) 58%),
+    radial-gradient(700px 520px at 50% 115%, #eaf1ff 0%, rgba(234,241,255,0) 60%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;line-height:1.18;letter-spacing:-.02em;}
+p{margin:0;}
+button{font-family:inherit;}
+::selection{background:#ffe28a;color:var(--ink);}
+
+/* ============================================================
+   LAYOUT SHELL
+   ============================================================ */
+.shell{max-width:1180px;margin:0 auto;padding:0 20px 120px;}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid rgba(227,236,255,.9);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;border:0;background:none;padding:4px;border-radius:14px;transition:background .2s;}
+.brand:hover{background:var(--blue-soft);}
+.brand-mark{
+  width:40px;height:40px;border-radius:13px;flex:none;
+  background:linear-gradient(140deg,var(--blue-600),var(--blue-800));
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;
+  box-shadow:0 8px 18px -8px rgba(37,99,235,.9);
+  position:relative;overflow:hidden;
+}
+.brand-mark::after{content:"";position:absolute;inset:auto -10px -14px auto;width:34px;height:34px;border-radius:50%;background:var(--yellow);opacity:.9;}
+.brand-mark span{position:relative;z-index:1;}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;text-align:left;}
+.brand-text b{font-size:15px;letter-spacing:-.01em;}
+.brand-text small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+
+.progress-shell{flex:1;min-width:120px;display:flex;flex-direction:column;gap:5px;}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;}
+.progress-meta .pct{color:var(--blue-800);}
+.progress-track{height:9px;border-radius:99px;background:#e8effc;overflow:hidden;position:relative;}
+.progress-fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue-600),var(--yellow));
+  transition:width .8s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:translateX(-100%);animation:sheen 2.8s ease-in-out infinite;
+}
+@keyframes sheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(200%)}}
+
+.score-chip{
+  display:flex;align-items:center;gap:7px;flex:none;
+  background:var(--yellow-soft);border:1.5px solid #ffe9a3;color:#7a5800;
+  padding:7px 13px;border-radius:99px;font-weight:900;font-size:13px;
+}
+.score-chip svg{width:16px;height:16px;}
+
+/* ---------- Section navigation ---------- */
+.navstrip{
+  position:sticky;top:64px;z-index:55;padding:8px 0 0;
+  background:linear-gradient(180deg, rgba(247,250,255,.99) 0%, rgba(247,250,255,.97) 78%, rgba(247,250,255,0) 100%);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.nav{
+  max-width:1180px;margin:0 auto;
+  display:flex;gap:8px;overflow-x:auto;padding:8px 20px 12px;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none;}
+.nav-btn{
+  flex:none;display:flex;align-items:center;gap:8px;
+  border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:99px;cursor:pointer;
+  transition:transform .18s, background .18s, color .18s, border-color .18s, box-shadow .18s;
+  white-space:nowrap;
+}
+.nav-btn .n-ico{font-size:15px;line-height:1;}
+.nav-btn:hover{transform:translateY(-2px);border-color:#c9dcff;color:var(--blue-800);box-shadow:var(--shadow-sm);}
+.nav-btn.active{background:linear-gradient(135deg,var(--blue-600),var(--blue-800));border-color:transparent;color:#fff;box-shadow:0 12px 22px -12px rgba(37,99,235,.95);}
+.nav-btn.done:not(.active){border-color:#b9ebcd;background:var(--green-soft);color:#0d7a3d;}
+.nav-btn .tick{display:none;font-size:12px;}
+.nav-btn.done .tick{display:inline;}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+.screen{display:none;padding:26px 0 10px;}
+.screen.active{display:block;animation:screenIn .5s cubic-bezier(.22,1,.36,1) both;}
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(18px) scale(.995);}
+  to{opacity:1;transform:none;}
+}
+.screen-head{max-width:760px;margin-bottom:26px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow-soft);color:#7a5800;font-weight:900;
+  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  padding:7px 14px;border-radius:99px;border:1.5px solid #ffe9a3;margin-bottom:14px;
+}
+.screen-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;}
+.screen-head h2 em{font-style:normal;color:var(--blue-800);position:relative;}
+.screen-head h2 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;border-radius:6px;
+  background:var(--yellow);opacity:.55;z-index:-1;
+}
+.screen-head p{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.6;font-weight:600;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:none;cursor:pointer;font-weight:900;font-size:15.5px;
+  padding:15px 28px;border-radius:99px;
+  transition:transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s, filter .18s, background .18s;
+  text-decoration:none;line-height:1;
+}
+.btn:active{transform:translateY(1px) scale(.99);}
+.btn-primary{background:linear-gradient(135deg,#4f8dff,var(--blue-800));color:#fff;box-shadow:0 16px 30px -14px rgba(37,99,235,.95);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 38px -16px rgba(37,99,235,1);}
+.btn-yellow{background:linear-gradient(135deg,#ffdd75,var(--yellow));color:#5c4200;box-shadow:0 16px 30px -16px rgba(255,201,60,1);}
+.btn-yellow:hover{transform:translateY(-2px);filter:brightness(1.03);}
+.btn-ghost{background:#fff;border:2px solid var(--line);color:var(--blue-900);box-shadow:var(--shadow-sm);}
+.btn-ghost:hover{transform:translateY(-2px);border-color:#c9dcff;background:var(--blue-softer);}
+.btn-soft{background:var(--blue-soft);color:var(--blue-800);}
+.btn-soft:hover{background:#dfeaff;}
+.btn-sm{padding:10px 18px;font-size:13.5px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none;filter:grayscale(.25);}
+
+/* ---------- Generic card ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:26px;
+}
+
+/* ============================================================
+   HERO / OPENING
+   ============================================================ */
+.hero{
+  position:relative;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;
+  background:
+    radial-gradient(520px 320px at 88% 8%, #fff6d8 0%, rgba(255,246,216,0) 68%),
+    linear-gradient(155deg,#ffffff 0%,#f2f7ff 100%);
+  border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--shadow-lg);padding:46px 44px;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,#dbe9ff,transparent 68%);top:-120px;left:-90px;
+}
+.hero-copy{position:relative;z-index:2;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);
+  padding:8px 15px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blue-800);box-shadow:var(--shadow-sm);margin-bottom:18px;
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px #fff3c9;}
+.hero h1{
+  font-size:clamp(32px,3.7vw,47px);font-weight:900;letter-spacing:-.035em;line-height:1.08;
+}
+.hero h1 .hl{
+  color:var(--blue-800);
+  background-image:linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 92%, transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:0 3px;border-radius:4px;
+}
+.hero-sub{
+  margin-top:16px;font-size:16.5px;line-height:1.62;color:var(--muted);font-weight:600;max-width:44ch;
+}
+.hero-sub b{color:var(--ink);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+.hero-facts{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;padding-top:22px;border-top:1px dashed #d9e5fb;}
+.hero-fact{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--blue-900);}
+.hero-fact .fi{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--blue-soft);font-size:16px;flex:none;
+}
+.hero-art{position:relative;z-index:2;display:grid;place-items:center;}
+.hero-art svg{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 24px 34px rgba(18,48,110,.16));}
+.float-slow{animation:floaty 6s ease-in-out infinite;}
+.float-med{animation:floaty 4.6s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ============================================================
+   OBJECTIVES
+   ============================================================ */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;}
+.obj-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
+}
+.obj-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.obj-card::after{
+  content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;
+  background:var(--blue-softer);
+}
+.obj-num{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;
+  font-weight:900;font-size:16px;background:linear-gradient(140deg,var(--blue-600),var(--blue-800));
+  color:#fff;margin-bottom:16px;position:relative;z-index:1;
+  box-shadow:0 10px 20px -12px rgba(37,99,235,1);
+}
+.obj-card:nth-child(2) .obj-num{background:linear-gradient(140deg,#ffd75e,var(--yellow));color:#5c4200;box-shadow:0 10px 20px -12px rgba(255,201,60,1);}
+.obj-card:nth-child(3) .obj-num{background:linear-gradient(140deg,#34d399,#0f9d63);box-shadow:0 10px 20px -12px rgba(16,163,102,1);}
+.obj-card:nth-child(4) .obj-num{background:linear-gradient(140deg,#a78bfa,#7c3aed);box-shadow:0 10px 20px -12px rgba(124,58,237,1);}
+.obj-card h3{font-size:17.5px;font-weight:900;margin-bottom:8px;position:relative;z-index:1;}
+.obj-card p{font-size:14px;line-height:1.6;color:var(--muted);font-weight:600;position:relative;z-index:1;}
+.obj-card .en{color:var(--blue-800);font-weight:900;}
+
+.teacher-note{
+  margin-top:18px;display:flex;gap:14px;align-items:flex-start;
+  background:linear-gradient(120deg,var(--yellow-soft),#fffdf3);
+  border:1.5px dashed #ffe08a;border-radius:var(--r-lg);padding:20px 22px;
+}
+.teacher-note .tn-ico{font-size:22px;line-height:1;}
+.teacher-note h4{font-size:14px;font-weight:900;margin-bottom:5px;color:#7a5800;}
+.teacher-note p{font-size:13.5px;line-height:1.6;color:#7d6415;font-weight:600;}
+
+/* ============================================================
+   VOCABULARY
+   ============================================================ */
+.vocab-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.learned-meter{
+  display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;color:var(--blue-900);
+  background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;box-shadow:var(--shadow-sm);
+}
+.learned-meter .lm-bar{width:90px;height:7px;border-radius:99px;background:#e8effc;overflow:hidden;}
+.learned-meter .lm-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue-600),var(--yellow));border-radius:99px;transition:width .5s;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;}
+.vocab-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:9px;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  position:relative;overflow:hidden;
+}
+.vocab-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfe0ff;}
+.vocab-card.learned{border-color:#b9ebcd;background:linear-gradient(180deg,#fbfffd,#fff);}
+.vocab-card.learned::after{
+  content:"✓";position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;
+  background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;
+  animation:pop .35s cubic-bezier(.34,1.56,.64,1);
+}
+.vc-emoji{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:var(--blue-soft);
+}
+.vocab-card:nth-child(3n+2) .vc-emoji{background:var(--yellow-soft);}
+.vocab-card:nth-child(3n+3) .vc-emoji{background:#f0ecff;}
+.vc-word{font-size:19px;font-weight:900;letter-spacing:-.02em;}
+.vc-phon{font-size:12.5px;color:var(--blue-800);font-weight:800;background:var(--blue-softer);display:inline-block;padding:3px 9px;border-radius:8px;align-self:flex-start;}
+.vc-mean{font-size:14px;font-weight:800;color:var(--ink);}
+.vc-ex{font-size:12.8px;line-height:1.5;color:var(--muted);font-weight:600;font-style:italic;}
+.vc-foot{display:flex;gap:8px;margin-top:auto;padding-top:12px;}
+.icon-btn{
+  border:1.5px solid var(--line);background:#fff;width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;cursor:pointer;font-size:15px;transition:all .18s;flex:none;
+}
+.icon-btn:hover{background:var(--blue-soft);border-color:#c9dcff;transform:translateY(-2px);}
+.icon-btn.speaking{background:var(--yellow);border-color:var(--yellow);animation:pulse 1s infinite;}
+.vc-learn{flex:1;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:900;font-size:12.5px;color:var(--blue-800);transition:all .18s;}
+.vc-learn:hover{background:var(--blue-soft);}
+.vocab-card.learned .vc-learn{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ============================================================
+   EXPRESSIONS
+   ============================================================ */
+.expr-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:26px;}
+@media (max-width:860px){.expr-cols{grid-template-columns:1fr;}}
+.expr-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm);}
+.expr-card h3{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;margin-bottom:4px;}
+.expr-card h3 .chip{
+  font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:900;
+  padding:4px 9px;border-radius:8px;background:var(--blue-soft);color:var(--blue-800);
+}
+.expr-card.ask h3 .chip{background:var(--yellow-soft);color:#7a5800;}
+.expr-card .hint{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:14px;}
+.expr-list{display:flex;flex-direction:column;gap:8px;}
+.expr-row{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:var(--blue-softer);border:1px solid transparent;cursor:pointer;transition:all .18s;text-align:left;width:100%;
+}
+.expr-row:hover{background:#eaf2ff;border-color:#d6e5ff;transform:translateX(3px);}
+.expr-row .er-txt{flex:1;font-size:14.5px;font-weight:800;color:var(--ink);}
+.expr-row .er-id{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;font-style:normal;}
+.expr-row .er-play{width:26px;height:26px;border-radius:8px;background:#fff;display:grid;place-items:center;font-size:12px;flex:none;border:1px solid var(--line);}
+.expr-row:hover .er-play{background:var(--yellow);border-color:var(--yellow);}
+
+.dialogue-card{
+  background:linear-gradient(160deg,#ffffff,#f5f9ff);
+  border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--shadow);
+}
+.dialogue-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.dialogue-head h3{font-size:19px;font-weight:900;}
+.dialogue-head .scen{font-size:12.5px;font-weight:800;color:var(--muted);margin-top:3px;}
+.chat{display:flex;flex-direction:column;gap:14px;}
+.chat-line{display:flex;gap:10px;align-items:flex-end;max-width:88%;animation:bubbleIn .45s cubic-bezier(.22,1,.36,1) both;}
+.chat-line.right{align-self:flex-end;flex-direction:row-reverse;}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.avatar{
+  width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-weight:900;font-size:14px;color:#fff;box-shadow:var(--shadow-sm);
+}
+.avatar.a{background:linear-gradient(140deg,#4f8dff,var(--blue-800));}
+.avatar.b{background:linear-gradient(140deg,#ffd75e,#f0b400);color:#5c4200;}
+.avatar.c{background:linear-gradient(140deg,#34d399,#0f9d63);}
+.bubble{
+  background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 5px;
+  padding:12px 15px;box-shadow:var(--shadow-sm);position:relative;
+}
+.chat-line.right .bubble{border-radius:16px 16px 5px 16px;background:var(--blue-soft);border-color:#d8e6ff;}
+.bubble .who{font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-800);margin-bottom:3px;}
+.chat-line.right .bubble .who{color:#8a6600;}
+.bubble .say{font-size:14.5px;font-weight:700;line-height:1.5;}
+.bubble .say b{color:var(--blue-800);background:#fff5cc;padding:0 3px;border-radius:4px;}
+.bubble .say-id{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:5px;font-style:italic;}
+
+/* ============================================================
+   ACTIVITIES
+   ============================================================ */
+.act-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px;}
+.act-tab{
+  display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:#fff;
+  border-radius:14px;padding:11px 16px;cursor:pointer;font-weight:900;font-size:13.5px;color:var(--muted);
+  transition:all .2s;
+}
+.act-tab .num{
+  width:22px;height:22px;border-radius:7px;background:#eef4ff;color:var(--blue-800);
+  display:grid;place-items:center;font-size:11.5px;font-weight:900;flex:none;
+}
+.act-tab:hover{transform:translateY(-2px);border-color:#c9dcff;color:var(--blue-800);}
+.act-tab.active{background:linear-gradient(135deg,var(--blue-600),var(--blue-800));color:#fff;border-color:transparent;box-shadow:0 12px 22px -14px rgba(37,99,235,.95);}
+.act-tab.active .num{background:rgba(255,255,255,.25);color:#fff;}
+.act-tab.finished{border-color:#b9ebcd;background:var(--green-soft);color:#0d7a3d;}
+.act-tab.finished .num{background:var(--green);color:#fff;}
+.act-tab.finished.active{background:linear-gradient(135deg,#17b463,#0d8a4a);border-color:transparent;color:#fff;}
+
+.panel{display:none;}
+.panel.active{display:block;animation:screenIn .4s cubic-bezier(.22,1,.36,1) both;}
+.game-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--shadow);}
+.game-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.game-head h3{font-size:20px;font-weight:900;}
+.game-head .sub{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px;}
+.game-score{
+  display:flex;align-items:center;gap:8px;background:var(--blue-soft);border-radius:99px;
+  padding:8px 16px;font-weight:900;font-size:13.5px;color:var(--blue-800);flex:none;
+}
+.instruction{font-size:13.5px;font-weight:700;color:var(--muted);background:var(--blue-softer);border-left:4px solid var(--yellow);border-radius:10px;padding:11px 14px;margin:14px 0 18px;line-height:1.55;}
+
+/* Matching */
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.match-col h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:900;margin-bottom:10px;}
+.match-item{
+  width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;
+  padding:12px 15px;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;margin-bottom:9px;
+  transition:all .18s;display:flex;align-items:center;gap:9px;position:relative;
+}
+.match-item:hover{border-color:#bcd4ff;background:var(--blue-softer);transform:translateX(2px);}
+.match-item.sel{border-color:var(--blue-800);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(37,99,235,.14);}
+.match-item.done{
+  border-color:#b9ebcd;background:var(--green-soft);color:#0d7a3d;cursor:default;
+  pointer-events:none;animation:pop .35s cubic-bezier(.34,1.56,.64,1);
+}
+.match-item.done::after{content:"✓";margin-left:auto;font-weight:900;}
+.match-item.wrong{animation:shake .4s;border-color:var(--red);background:var(--red-soft);}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* Scramble */
+.scramble-card{background:var(--blue-softer);border:1.5px dashed #cddffb;border-radius:var(--r-md);padding:18px;margin-bottom:14px;}
+.scramble-label{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.slot-row{
+  min-height:58px;border-bottom:3px solid #d5e3fb;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:8px 2px 12px;transition:border-color .2s;
+}
+.slot-row.ok{border-color:var(--green);}
+.slot-row.no{border-color:var(--red);}
+.word-chip{
+  border:1.5px solid #cddffb;background:#fff;border-radius:10px;padding:9px 14px;
+  font-weight:900;font-size:14px;color:var(--blue-900);cursor:pointer;
+  transition:all .16s;box-shadow:0 3px 8px -4px rgba(18,48,110,.3);
+}
+.word-chip:hover{transform:translateY(-2px);border-color:var(--blue-600);box-shadow:0 8px 14px -8px rgba(37,99,235,.8);}
+.word-chip.placed{background:var(--blue-soft);border-color:#bcd4ff;}
+.word-chip.gone{opacity:0;pointer-events:none;transform:scale(.8);}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.scramble-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center;}
+
+/* Feedback banners */
+.feedback{
+  display:none;align-items:center;gap:10px;border-radius:13px;padding:12px 16px;
+  font-weight:800;font-size:13.5px;margin-top:14px;line-height:1.5;
+  animation:bubbleIn .3s both;
+}
+.feedback.show{display:flex;}
+.feedback.good{background:var(--green-soft);color:#0d7a3d;border:1.5px solid #b9ebcd;}
+.feedback.bad{background:var(--red-soft);color:#b3271f;border:1.5px solid #ffcec9;}
+.feedback.info{background:var(--blue-soft);color:var(--blue-800);border:1.5px solid #cddffb;}
+.feedback .fb-ico{font-size:17px;line-height:1;}
+
+/* Dialogue completion */
+.fill-dialogue{display:flex;flex-direction:column;gap:14px;}
+.blank{
+  display:inline-flex;align-items:center;justify-content:center;min-width:104px;
+  border-bottom:2.5px solid var(--blue-600);background:#fffbe8;color:var(--blue-900);
+  font-weight:900;padding:2px 8px;border-radius:6px 6px 0 0;cursor:pointer;
+  transition:all .18s;font-size:14.5px;margin:0 2px;
+}
+.blank:hover{background:#fff3c4;}
+.blank.sel{box-shadow:0 0 0 3px rgba(255,201,60,.55);background:#fff3c4;}
+.blank.filled{background:var(--blue-soft);border-color:var(--blue-800);}
+.blank.ok{background:var(--green-soft);border-color:var(--green);color:#0d7a3d;}
+.blank.no{background:var(--red-soft);border-color:var(--red);color:#b3271f;animation:shake .4s;}
+.wordbank-panel{background:var(--white);border:1.5px dashed #cddffb;border-radius:var(--r-md);padding:16px;margin-top:18px;}
+.wordbank-panel .wb-title{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;}
+.wb-chips{display:flex;flex-wrap:wrap;gap:9px;}
+.wb-chip{
+  border:1.5px solid #ffe08a;background:var(--yellow-soft);border-radius:10px;padding:9px 15px;
+  font-weight:900;font-size:14px;color:#7a5800;cursor:pointer;transition:all .16s;
+}
+.wb-chip:hover{transform:translateY(-2px);box-shadow:0 8px 14px -8px rgba(255,201,60,1);}
+.wb-chip.used{opacity:.28;pointer-events:none;transform:scale(.94);}
+
+/* MCQ */
+.mcq-wrap{max-width:820px;}
+.mcq-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:900;color:var(--muted);margin-bottom:10px;letter-spacing:.05em;text-transform:uppercase;}
+.q-track{height:8px;border-radius:99px;background:#e8effc;overflow:hidden;margin-bottom:20px;}
+.q-track .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue-600),var(--yellow));border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1);}
+.q-text{font-size:19px;font-weight:900;line-height:1.45;margin-bottom:18px;}
+.q-text .blank-inline{color:var(--blue-800);border-bottom:3px solid var(--yellow);padding:0 6px;}
+.options{display:grid;gap:10px;}
+.option{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;
+  font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;transition:all .18s;line-height:1.45;
+}
+.option:hover:not(.locked){border-color:#bcd4ff;background:var(--blue-softer);transform:translateX(3px);}
+.option .letter{
+  width:30px;height:30px;border-radius:9px;background:#eef4ff;color:var(--blue-800);
+  display:grid;place-items:center;font-weight:900;font-size:13px;flex:none;transition:all .18s;
+}
+.option.correct{border-color:var(--green);background:var(--green-soft);}
+.option.correct .letter{background:var(--green);color:#fff;}
+.option.wrong{border-color:var(--red);background:var(--red-soft);}
+.option.wrong .letter{background:var(--red);color:#fff;}
+.option.locked{cursor:default;}
+.option.dim{opacity:.55;}
+.q-actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;}
+
+/* ============================================================
+   SPEAKING CHALLENGE
+   ============================================================ */
+.speak-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start;}
+.speak-main{background:linear-gradient(160deg,#ffffff,#f5f9ff);border:1px solid var(--line);border-radius:var(--r-xl);padding:26px;box-shadow:var(--shadow);}
+.timer-card{
+  background:linear-gradient(150deg,var(--blue-800),#1a3f8f);
+  border-radius:var(--r-xl);padding:26px;color:#fff;text-align:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.timer-card::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,201,60,.18);top:-90px;right:-70px;}
+.timer-ring{position:relative;width:150px;height:150px;margin:6px auto 12px;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring .t-num{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:900;letter-spacing:-.03em;
+}
+.timer-card h4{font-size:15px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#cfe0ff;margin-bottom:6px;}
+.timer-card p{font-size:13px;color:#b9cdf5;font-weight:700;line-height:1.5;margin-top:4px;}
+.timer-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.speak-step{display:flex;gap:13px;margin-bottom:16px;}
+.speak-step .ss-num{
+  width:32px;height:32px;border-radius:11px;background:var(--blue-soft);color:var(--blue-800);
+  font-weight:900;font-size:14px;display:grid;place-items:center;flex:none;
+}
+.speak-step h4{font-size:15px;font-weight:900;margin-bottom:3px;}
+.speak-step p{font-size:13px;color:var(--muted);font-weight:700;line-height:1.55;}
+.frames{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px;}
+.frame-row{
+  display:flex;align-items:center;gap:10px;background:var(--blue-softer);border:1px solid #e3ecff;
+  border-radius:11px;padding:10px 13px;font-size:14px;font-weight:800;cursor:pointer;transition:all .18s;text-align:left;width:100%;
+}
+.frame-row:hover{background:#e8f1ff;border-color:#cddffb;transform:translateX(3px);}
+.frame-row .fr-play{margin-left:auto;font-size:12px;width:24px;height:24px;display:grid;place-items:center;background:#fff;border-radius:7px;border:1px solid var(--line);flex:none;}
+.checklist{display:flex;flex-direction:column;gap:9px;margin-top:8px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:11px;background:#fff;border:1.5px solid var(--line);
+  border-radius:13px;padding:12px 14px;cursor:pointer;transition:all .18s;font-size:13.5px;font-weight:700;line-height:1.45;text-align:left;width:100%;
+}
+.check-item:hover{border-color:#c9dcff;background:var(--blue-softer);}
+.check-item .box{
+  width:22px;height:22px;border-radius:7px;border:2px solid #cddffb;flex:none;display:grid;place-items:center;
+  font-size:13px;color:#fff;transition:all .18s;background:#fff;margin-top:1px;
+}
+.check-item.checked{border-color:#b9ebcd;background:var(--green-soft);}
+.check-item.checked .box{background:var(--green);border-color:var(--green);}
+
+/* ============================================================
+   FINAL QUIZ + RESULT
+   ============================================================ */
+.quiz-intro{background:linear-gradient(150deg,#fff,#f4f8ff);border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;box-shadow:var(--shadow);text-align:center;max-width:760px;margin:0 auto;}
+.quiz-intro .qi-emoji{font-size:52px;line-height:1;margin-bottom:14px;}
+.quiz-intro h3{font-size:26px;font-weight:900;margin-bottom:10px;}
+.quiz-intro p{color:var(--muted);font-size:15px;font-weight:700;line-height:1.6;max-width:52ch;margin:0 auto;}
+.qi-facts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 24px;}
+.qi-fact{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;font-size:12.5px;font-weight:900;color:var(--blue-900);display:flex;align-items:center;gap:8px;}
+
+.result-card{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;box-shadow:var(--shadow-lg);text-align:center;}
+.ring-wrap{position:relative;width:186px;height:186px;margin:0 auto 16px;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-wrap .ring-center{position:absolute;inset:0;display:grid;place-items:center;flex-direction:column;}
+.ring-center .big{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--blue-900);}
+.ring-center .small{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+.result-card h3{font-size:26px;font-weight:900;margin-bottom:8px;}
+.result-card .r-sub{color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.6;max-width:56ch;margin:0 auto;}
+.r-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0;}
+.r-stat{background:var(--blue-softer);border:1.5px solid var(--line);border-radius:14px;padding:13px 20px;min-width:104px;}
+.r-stat b{display:block;font-size:21px;font-weight:900;color:var(--blue-800);line-height:1.1;}
+.r-stat span{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.review{margin-top:26px;text-align:left;}
+.review h4{font-size:15px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.review-item{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff;}
+.review-item.ok{border-color:#b9ebcd;background:#fbfffd;}
+.review-item.no{border-color:#ffcec9;background:#fffafa;}
+.review-q{display:flex;gap:10px;font-size:14px;font-weight:900;line-height:1.45;margin-bottom:8px;}
+.review-q .rn{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;flex:none;background:var(--blue-soft);color:var(--blue-800);}
+.review-item.ok .rn{background:var(--green);color:#fff;}
+.review-item.no .rn{background:var(--red);color:#fff;}
+.review-ans{font-size:13px;font-weight:800;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;margin-left:34px;}
+.review-ans .yes{color:#0d7a3d;}
+.review-ans .nope{color:#b3271f;text-decoration:line-through;}
+.review-exp{margin:8px 0 0 34px;font-size:12.8px;font-weight:700;color:var(--muted);line-height:1.55;background:var(--blue-softer);padding:9px 12px;border-radius:9px;}
+.r-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+
+/* ============================================================
+   FOOTER NAV / TOAST / MODAL / CONFETTI
+   ============================================================ */
+.footer-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:58;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:11px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.footer-inner{max-width:1180px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.footer-hint{font-size:12.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:8px;min-width:0;}
+.footer-hint .fh-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none;}
+.footer-hint span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.footer-btns{display:flex;gap:8px;flex:none;}
+
+#toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw;}
+.toast{
+  background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;padding:12px 20px;border-radius:99px;
+  box-shadow:0 16px 34px -14px rgba(15,30,61,.9);animation:toastIn .35s cubic-bezier(.22,1,.36,1) both;
+  display:flex;align-items:center;gap:9px;
+}
+.toast.good{background:linear-gradient(135deg,#17b463,#0d8a4a);}
+.toast.bad{background:linear-gradient(135deg,#ef5350,#c62828);}
+.toast.out{animation:toastOut .3s both;}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px) scale(.96)}}
+
+.modal-back{
+  position:fixed;inset:0;z-index:300;background:rgba(15,30,61,.5);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-back.open{display:flex;animation:bubbleIn .25s both;}
+.modal{
+  background:#fff;border-radius:var(--r-xl);max-width:600px;width:100%;max-height:86vh;overflow:auto;
+  padding:28px;box-shadow:var(--shadow-lg);position:relative;
+}
+.modal h3{font-size:21px;font-weight:900;margin-bottom:6px;}
+.modal .m-sub{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:18px;}
+.modal ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;}
+.modal ol li{font-size:13.5px;font-weight:700;line-height:1.6;color:var(--ink);}
+.modal .m-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;display:grid;place-items:center;}
+.modal .m-close:hover{background:var(--blue-soft);}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:250;overflow:hidden;}
+.conf{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards;}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(540deg);opacity:.1}
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;padding:30px 26px;gap:16px;}
+  .hero-art{order:-1;}
+  .hero-art svg{max-width:300px;}
+  .speak-grid{grid-template-columns:1fr;}
+  .brand-text{display:none;}
+}
+@media (max-width:760px){
+  .shell{padding:0 14px 130px;}
+  .topbar-inner{padding:8px 14px;gap:10px;}
+  .nav{padding:8px 14px 10px;}
+  .progress-meta .pm-label{display:none;}
+  .hero{padding:26px 20px;border-radius:22px;}
+  .hero-art svg{max-width:238px;}
+  .hero h1{font-size:32px;}
+  .hero-sub{font-size:15px;}
+  .hero-actions .btn{flex:1;justify-content:center;}
+  .game-card,.dialogue-card,.speak-main,.quiz-intro,.result-card,.card{padding:18px;border-radius:20px;}
+  .match-wrap{grid-template-columns:1fr;gap:16px;}
+  .q-text{font-size:17px;}
+  .option{font-size:14px;padding:12px 13px;}
+  .chat-line{max-width:100%;}
+  .bubble .say{font-size:13.5px;}
+  .footer-hint{display:none;}
+  .footer-inner{justify-content:center;}
+  .footer-btns{width:100%;}
+  .footer-btns .btn{flex:1;}
+  .score-chip{padding:6px 11px;font-size:12px;}
+  .ring-wrap{width:160px;height:160px;}
+  .timer-ring{width:132px;height:132px;}
+  .timer-ring .t-num{font-size:34px;}
+  .screen-head h2{font-size:25px;}
+}
+@media (max-width:520px){
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .hero-actions .btn{width:100%;}
+}
+@media (max-width:400px){
+  .hero-facts{gap:12px;}
+  .hero-fact{font-size:12px;}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .vocab-card{padding:13px;}
+  .vc-word{font-size:16px;}
+  .vc-emoji{width:42px;height:42px;font-size:21px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<div id="toast-wrap"></div>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="brandHome" aria-label="Kembali ke beranda">
+      <div class="brand-mark"><span>En</span></div>
+      <div class="brand-text">
+        <b>English Class X</b>
+        <small>Introducing Yourself</small>
+      </div>
+    </button>
+
+    <div class="progress-shell">
+      <div class="progress-meta">
+        <span class="pm-label">Progress Belajar</span>
+        <span class="pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="score-chip" id="scoreChip" title="Poin yang kamu kumpulkan">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.1 6.1 20.2l1.2-6.6L2.5 9l6.6-.9L12 2z"/></svg>
+      <span id="scoreValue">0</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ NAV ============================ -->
+<div class="navstrip">
+  <nav class="nav" id="mainNav" aria-label="Navigasi materi">
+    <button class="nav-btn active" data-target="home"><span class="n-ico">🏠</span> Beranda <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="objectives"><span class="n-ico">🎯</span> Tujuan <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="vocab"><span class="n-ico">📚</span> Kosakata <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="expressions"><span class="n-ico">💬</span> Ungkapan <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="activities"><span class="n-ico">🎮</span> Latihan <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="speaking"><span class="n-ico">🎤</span> Berbicara <span class="tick">✓</span></button>
+    <button class="nav-btn" data-target="quiz"><span class="n-ico">🏆</span> Quiz <span class="tick">✓</span></button>
+  </nav>
+</div>
+
+<main class="shell" id="mainShell">
+
+  <!-- ======================= SCREEN: HOME ======================= -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span> English · Grade X · Unit 1</div>
+        <h1>Let's Get to <span class="hl">Know Each Other!</span></h1>
+        <p class="hero-sub">
+          Belajar <b>introducing yourself and others</b> lewat cerita, permainan kata,
+          dan tantangan berbicara. Yuk, mulai perkenalan pertamamu dalam Bahasa Inggris!
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="startBtn">
+            🚀 Start Learning
+          </button>
+          <button class="btn btn-ghost" id="guideBtn">📋 Panduan Guru</button>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact"><span class="fi">⏱️</span> ± 45 menit</div>
+          <div class="hero-fact"><span class="fi">🎮</span> 4 aktivitas interaktif</div>
+          <div class="hero-fact"><span class="fi">🏆</span> 10 soal final quiz</div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 376" role="img" aria-label="Ilustrasi dua siswa SMA sedang berkenalan">
+          <defs>
+            <linearGradient id="gGirl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/><stop offset="100%" stop-color="#ffc93c"/>
+            </linearGradient>
+            <linearGradient id="gBoy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7fb0ff"/><stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e8f0ff"/>
+            </linearGradient>
+            <clipPath id="clipGirl"><circle cx="138" cy="182" r="122"/></clipPath>
+            <clipPath id="clipBoy"><circle cx="378" cy="196" r="122"/></clipPath>
+          </defs>
+
+          <!-- soft blobs -->
+          <circle cx="70" cy="70" r="46" fill="#e3edff"/>
+          <circle cx="470" cy="330" r="38" fill="#fff3c9"/>
+          <circle cx="452" cy="52" r="16" fill="#ffe28a"/>
+
+          <!-- ===== GIRL ===== -->
+          <g clip-path="url(#clipGirl)">
+            <circle cx="138" cy="182" r="122" fill="url(#gGirl)"/>
+            <path d="M40 182a98 98 0 0 1 196 0c0 54-44 98-98 98S40 236 40 182z" fill="#fff" opacity=".35"/>
+            <!-- shoulders / uniform -->
+            <path d="M60 320c0-46 34-78 78-78s78 32 78 78v50H60z" fill="url(#gShirt)"/>
+            <!-- hijab drape -->
+            <path d="M78 320c0-42 26-70 60-70s60 28 60 70v40H78z" fill="#2563eb"/>
+            <path d="M138 250c30 0 48 26 48 62v26h-22c0-38-10-62-26-62s-26 24-26 62H90v-26c0-36 18-62 48-62z" fill="#1d4ed8" opacity=".55"/>
+            <!-- hijab back -->
+            <ellipse cx="138" cy="168" rx="70" ry="76" fill="#2563eb"/>
+            <ellipse cx="138" cy="164" rx="60" ry="64" fill="#3b82f6"/>
+            <!-- face -->
+            <ellipse cx="138" cy="180" rx="52" ry="58" fill="#f8d3b0"/>
+            <!-- forehead band -->
+            <path d="M86 152c14-32 40-46 52-46s38 14 52 46c-16-14-34-20-52-20s-36 6-52 20z" fill="#1d4ed8"/>
+            <!-- eyes -->
+            <ellipse cx="118" cy="182" rx="6" ry="7.5" fill="#22314f"/>
+            <ellipse cx="158" cy="182" rx="6" ry="7.5" fill="#22314f"/>
+            <circle cx="120" cy="179" r="2.1" fill="#fff"/>
+            <circle cx="160" cy="179" r="2.1" fill="#fff"/>
+            <!-- blush -->
+            <ellipse cx="104" cy="200" rx="10" ry="6" fill="#f79c9c" opacity=".5"/>
+            <ellipse cx="172" cy="200" rx="10" ry="6" fill="#f79c9c" opacity=".5"/>
+            <!-- smile -->
+            <path d="M127 205q11 11 22 0" stroke="#a4553f" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <circle cx="138" cy="182" r="122" fill="none" stroke="#fff" stroke-width="7"/>
+
+          <!-- ===== BOY ===== -->
+          <g clip-path="url(#clipBoy)">
+            <circle cx="378" cy="196" r="122" fill="url(#gBoy)"/>
+            <path d="M280 196a98 98 0 0 1 196 0c0 54-44 98-98 98s-98-44-98-98z" fill="#fff" opacity=".3"/>
+            <!-- shoulders -->
+            <path d="M300 340c0-48 34-80 78-80s78 32 78 80v40H300z" fill="url(#gShirt)"/>
+            <!-- collar -->
+            <path d="M356 262l22 26 22-26-22-8z" fill="#dbe6ff"/>
+            <path d="M378 288l10 16-10 62-10-62z" fill="#2563eb"/>
+            <!-- neck -->
+            <rect x="364" y="232" width="28" height="34" rx="12" fill="#e8b992"/>
+            <!-- head -->
+            <circle cx="378" cy="190" r="56" fill="#f4c9a1"/>
+            <!-- hair -->
+            <path d="M322 186c-4-42 24-66 56-66s60 24 56 66c-6-22-14-30-24-34-10 10-56 12-66 2-8 6-16 12-22 32z" fill="#26314f"/>
+            <!-- ears -->
+            <circle cx="322" cy="196" r="9" fill="#f0bd93"/>
+            <circle cx="434" cy="196" r="9" fill="#f0bd93"/>
+            <!-- eyes -->
+            <ellipse cx="358" cy="192" rx="6" ry="7.5" fill="#22314f"/>
+            <ellipse cx="398" cy="192" rx="6" ry="7.5" fill="#22314f"/>
+            <circle cx="360" cy="189" r="2.1" fill="#fff"/>
+            <circle cx="400" cy="189" r="2.1" fill="#fff"/>
+            <!-- brows -->
+            <path d="M349 177q9-6 18-1" stroke="#26314f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M389 176q9-5 18 1" stroke="#26314f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- smile -->
+            <path d="M366 214q12 12 24 0" stroke="#a4553f" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="344" cy="210" rx="9" ry="5.5" fill="#f79c9c" opacity=".45"/>
+            <ellipse cx="412" cy="210" rx="9" ry="5.5" fill="#f79c9c" opacity=".45"/>
+          </g>
+          <circle cx="378" cy="196" r="122" fill="none" stroke="#fff" stroke-width="7"/>
+
+          <!-- speech bubbles -->
+          <g class="float-slow">
+            <rect x="16" y="26" width="150" height="52" rx="18" fill="#fff" stroke="#e3ecff" stroke-width="2.5"/>
+            <path d="M52 76l-6 16 24-14z" fill="#fff" stroke="#e3ecff" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="91" y="59" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#12306e">Hi, I'm Ayu!</text>
+          </g>
+          <g class="float-med">
+            <rect x="330" y="10" width="182" height="52" rx="18" fill="#12306e"/>
+            <path d="M446 60l6 16-24-14z" fill="#12306e"/>
+            <text x="421" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Hello, I'm Dika!</text>
+          </g>
+
+          <!-- floating mini cards -->
+          <g class="float-med">
+            <rect x="14" y="286" width="76" height="76" rx="22" fill="#fff" stroke="#e3ecff" stroke-width="2.5"/>
+            <text x="52" y="336" text-anchor="middle" font-size="34">📖</text>
+          </g>
+          <g class="float-slow">
+            <rect x="436" y="272" width="72" height="72" rx="21" fill="#ffc93c"/>
+            <text x="472" y="320" text-anchor="middle" font-size="32">🎓</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="obj-grid" style="margin-top:22px">
+      <div class="obj-card">
+        <div class="obj-num">1</div>
+        <h3>Vocabulary First</h3>
+        <p>Kenali 10 kosakata <span class="en">personal information</span> lengkap dengan arti dan cara membacanya.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">2</div>
+        <h3>Real Expressions</h3>
+        <p>Pelajari ungkapan untuk <span class="en">introducing yourself and others</span> lewat contoh percakapan.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">3</div>
+        <h3>Play &amp; Practice</h3>
+        <p>Latihan mencocokkan, menyusun kalimat, melengkapi dialog, dan soal pilihan ganda.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">4</div>
+        <h3>Speak It Out</h3>
+        <p>Tantangan berbicara 60 detik untuk memperkenalkan dirimu dengan percaya diri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: OBJECTIVES ======================= -->
+  <section class="screen" id="screen-objectives">
+    <div class="screen-head">
+      <div class="eyebrow">🎯 Learning Objectives</div>
+      <h2>Tujuan Pembelajaran <em>Hari Ini</em></h2>
+      <p>Baca dulu tujuan belajarnya, ya! Dengan begitu kamu tahu kemampuan apa yang akan kamu kuasai setelah menyelesaikan unit ini.</p>
+    </div>
+
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-num">1</div>
+        <h3>Identify personal information words</h3>
+        <p>Siswa mampu mengidentifikasi dan menggunakan kosakata <span class="en">personal information</span> (name, age, hometown, hobby, dan lain-lain) dengan tepat.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">2</div>
+        <h3>Introduce yourself correctly</h3>
+        <p>Siswa mampu memperkenalkan diri secara <span class="en">spoken and written</span> menggunakan ungkapan yang benar dan sopan.</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">3</div>
+        <h3>Introduce other people</h3>
+        <p>Siswa mampu memperkenalkan orang lain (teman, saudara) menggunakan <span class="en">This is…, I'd like you to meet…, Have you met…?</span></p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num">4</div>
+        <h3>Respond naturally in a conversation</h3>
+        <p>Siswa mampu merespons perkenalan dengan ekspresi yang sesuai, seperti <span class="en">Nice to meet you</span>, dan membangun percakapan singkat.</p>
+      </div>
+    </div>
+
+    <div class="teacher-note">
+      <div class="tn-ico">🧑‍🏫</div>
+      <div>
+        <h4>Catatan untuk Guru</h4>
+        <p>Setiap bagian sudah dilengkapi latihan mandiri dengan umpan balik langsung. Ajak siswa membaca kosakata dengan suara keras (± 5 menit), lalu kerjakan bagian Latihan bersama-sama di depan kelas sebagai contoh, sebelum siswa bekerja mandiri di perangkat masing-masing.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn btn-primary" data-goto="vocab">Lanjut ke Kosakata →</button>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: VOCABULARY ======================= -->
+  <section class="screen" id="screen-vocab">
+    <div class="screen-head">
+      <div class="eyebrow">📚 Vocabulary · Personal Information</div>
+      <h2>Kata-kata untuk <em>Mengenal Seseorang</em></h2>
+      <p>Klik ikon 🔊 untuk mendengar cara pengucapannya, lalu klik <b>“Sudah paham”</b> pada setiap kartu. Selesaikan semua 10 kartu untuk membuka progres kosakata.</p>
+    </div>
+
+    <div class="vocab-top">
+      <div class="learned-meter">
+        <span>🎯 Dipelajari</span>
+        <div class="lm-bar"><div class="lm-fill" id="vocabMeterFill"></div></div>
+        <span id="vocabMeterText">0/10</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" id="playAllVocabulary">🔊 Dengarkan semua</button>
+        <button class="btn btn-soft btn-sm" id="resetVocab">↺ Ulangi</button>
+      </div>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+
+    <div class="feedback info show" style="margin-top:18px">
+      <span class="fb-ico">💡</span>
+      <span><b>Pronunciation guide:</b> teks di dalam garis miring (mis. /neɪm/) adalah cara membaca kata dalam simbol fonetik. Tekan 🔊 untuk mendengarkan contoh pengucapan yang benar.</span>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn btn-primary" data-goto="expressions">Lanjut ke Ungkapan →</button>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: EXPRESSIONS ======================= -->
+  <section class="screen" id="screen-expressions">
+    <div class="screen-head">
+      <div class="eyebrow">💬 Expressions · Asking &amp; Answering</div>
+      <h2>Ungkapan <em>Memperkenalkan Diri</em></h2>
+      <p>Klik setiap ungkapan untuk mendengarkan pelafalannya. Perhatikan pasangan antara pertanyaan dan jawabannya, ya!</p>
+    </div>
+
+    <div class="expr-cols">
+      <div class="expr-card ask">
+        <h3>❓ Asking for Information <span class="chip">Menanyakan</span></h3>
+        <p class="hint">Pertanyaan yang sering dipakai saat berkenalan.</p>
+        <div class="expr-list" data-list="ask"></div>
+      </div>
+
+      <div class="expr-card">
+        <h3>🙋 Talking about Yourself <span class="chip">Menjawab</span></h3>
+        <p class="hint">Jawaban untuk memperkenalkan diri sendiri.</p>
+        <div class="expr-list" data-list="self"></div>
+      </div>
+
+      <div class="expr-card">
+        <h3>🤝 Introducing Other People <span class="chip">Orang lain</span></h3>
+        <p class="hint">Ungkapan untuk memperkenalkan teman atau saudara.</p>
+        <div class="expr-list" data-list="others"></div>
+      </div>
+
+      <div class="expr-card">
+        <h3>😊 Responding Politely <span class="chip">Merespons</span></h3>
+        <p class="hint">Balasan sopan saat berkenalan.</p>
+        <div class="expr-list" data-list="resp"></div>
+      </div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="dialogue-head">
+        <div>
+          <h3>🗣️ Sample Dialogue: The First Day of School</h3>
+          <p class="scen">Lokasi: kelas X-2, hari pertama sekolah · Dika bertemu Sarah, siswa pindahan dari Bandung.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-yellow btn-sm" id="playDialogue">▶️ Putar percakapan</button>
+          <button class="btn btn-ghost btn-sm" id="toggleTranslate">👁️ Sembunyikan arti</button>
+        </div>
+      </div>
+      <div class="chat" id="chatBox"></div>
+      <div class="feedback info show" style="margin-top:18px">
+        <span class="fb-ico">🔍</span>
+        <span><b>Perhatikan:</b> perhatikan penggunaan <i>What's</i> (= <i>What is</i>), <i>I'm</i> (= <i>I am</i>), dan <i>He's</i> (= <i>He is</i>). Bentuk singkat (<i>contractions</i>) ini membuat percakapan terdengar lebih natural.</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn btn-primary" data-goto="activities">Lanjut ke Latihan →</button>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: ACTIVITIES ======================= -->
+  <section class="screen" id="screen-activities">
+    <div class="screen-head">
+      <div class="eyebrow">🎮 Interactive Activities</div>
+      <h2>Latihan Seru, <em>Umpan Balik Langsung</em></h2>
+      <p>Kerjakan empat aktivitas berikut secara berurutan. Setiap jawaban langsung mendapat koreksi dan penjelasan, jadi kamu belajar dari kesalahannya.</p>
+    </div>
+
+    <div class="act-tabs" role="tablist">
+      <button class="act-tab active" data-panel="matching" role="tab"><span class="num">1</span> Matching Words</button>
+      <button class="act-tab" data-panel="scramble" role="tab"><span class="num">2</span> Scrambled Sentences</button>
+      <button class="act-tab" data-panel="dialogue" role="tab"><span class="num">3</span> Complete the Dialogue</button>
+      <button class="act-tab" data-panel="mcq" role="tab"><span class="num">4</span> Multiple Choice</button>
+    </div>
+
+    <!-- ---------- PANEL 1: MATCHING ---------- -->
+    <div class="panel active" id="panel-matching">
+      <div class="game-card">
+        <div class="game-head">
+          <div>
+            <h3>🔗 Matching Words with Meanings</h3>
+            <p class="sub">Cocokkan kata Bahasa Inggris dengan artinya.</p>
+          </div>
+          <div class="game-score"><span>✅</span> <span id="matchScore">0 / 6 pasangan</span></div>
+        </div>
+        <div class="instruction">
+          <b>Cara bermain:</b> klik satu kata di kolom kiri, kemudian klik artinya di kolom kanan.
+          Pasangan yang benar akan berwarna hijau, pasangan yang salah akan bergetar — coba lagi!
+        </div>
+        <div class="match-wrap">
+          <div class="match-col">
+            <h4>English Word</h4>
+            <div id="matchLeft"></div>
+          </div>
+          <div class="match-col">
+            <h4>Arti (Bahasa Indonesia)</h4>
+            <div id="matchRight"></div>
+          </div>
+        </div>
+        <div class="feedback" id="matchFeedback"></div>
+        <div class="scramble-actions">
+          <button class="btn btn-ghost btn-sm" id="matchReset">↺ Ulangi</button>
+          <span style="font-size:12.5px;font-weight:800;color:var(--muted)">Klik ulang pada pasangan untuk memeriksa kembali.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- PANEL 2: SCRAMBLE ---------- -->
+    <div class="panel" id="panel-scramble">
+      <div class="game-card">
+        <div class="game-head">
+          <div>
+            <h3>🧩 Arrange the Scrambled Words</h3>
+            <p class="sub">Susun kata menjadi kalimat yang benar.</p>
+          </div>
+          <div class="game-score"><span>🧩</span> <span id="scrambleScore">0 / 5 kalimat</span></div>
+        </div>
+        <div class="instruction">
+          <b>Cara bermain:</b> klik kata pada kotak kata untuk memindahkannya ke baris jawaban.
+          Klik kata di baris jawaban untuk mengembalikannya. Setelah yakin, tekan <b>Check</b>.
+        </div>
+        <div id="scrambleArea"></div>
+      </div>
+    </div>
+
+    <!-- ---------- PANEL 3: DIALOGUE ---------- -->
+    <div class="panel" id="panel-dialogue">
+      <div class="game-card">
+        <div class="game-head">
+          <div>
+            <h3>📝 Complete the Dialogue</h3>
+            <p class="sub">Lengkapi percakapan di perpustakaan sekolah.</p>
+          </div>
+          <div class="game-score"><span>📝</span> <span id="dialogueScore">0 / 5 bagian benar</span></div>
+        </div>
+        <div class="instruction">
+          <b>Cara bermain:</b> klik kotak kosong di dalam dialog, lalu klik kata yang tepat pada <b>Word Bank</b>.
+          Salah kata? Klik kotak yang terisi untuk mengembalikan kata ke bank.
+        </div>
+
+        <div class="fill-dialogue" id="fillDialogue">
+          <div class="chat-line">
+            <div class="avatar a">R</div>
+            <div class="bubble"><div class="who">Rina</div><div class="say">Hi! I'm Rina. What's your <button class="blank" data-answer="name" data-n="1">…</button>?</div></div>
+          </div>
+          <div class="chat-line right">
+            <div class="avatar b">L</div>
+            <div class="bubble"><div class="who">Leo</div><div class="say">Hello, Rina. My <button class="blank" data-answer="name" data-n="2">…</button> is Leo. Nice to meet you.</div></div>
+          </div>
+          <div class="chat-line">
+            <div class="avatar a">R</div>
+            <div class="bubble"><div class="who">Rina</div><div class="say">Nice to <button class="blank" data-answer="meet" data-n="3">…</button> you too, Leo. Where are you <button class="blank" data-answer="from" data-n="4">…</button>?</div></div>
+          </div>
+          <div class="chat-line right">
+            <div class="avatar b">L</div>
+            <div class="bubble"><div class="who">Leo</div><div class="say">I'm from Surabaya. And you?</div></div>
+          </div>
+          <div class="chat-line">
+            <div class="avatar a">R</div>
+            <div class="bubble"><div class="who">Rina</div><div class="say">I'm from Makassar. What are your <button class="blank" data-answer="hobbies" data-n="5">…</button>?</div></div>
+          </div>
+          <div class="chat-line right">
+            <div class="avatar b">L</div>
+            <div class="bubble"><div class="who">Leo</div><div class="say">I like playing football and drawing comics. Maybe we can join the same club!</div></div>
+          </div>
+        </div>
+
+        <div class="wordbank-panel">
+          <div class="wb-title">Word Bank — klik untuk mengisi</div>
+          <div class="wb-chips" id="wordBank"></div>
+        </div>
+
+        <div class="feedback" id="dialogueFeedback"></div>
+        <div class="scramble-actions">
+          <button class="btn btn-primary btn-sm" id="checkDialogue">✔️ Periksa Jawaban</button>
+          <button class="btn btn-ghost btn-sm" id="resetDialogue">↺ Ulangi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- PANEL 4: MCQ ---------- -->
+    <div class="panel" id="panel-mcq">
+      <div class="game-card">
+        <div class="game-head">
+          <div>
+            <h3>🎯 Multiple Choice Practice</h3>
+            <p class="sub">Pilih satu jawaban yang paling tepat.</p>
+          </div>
+          <div class="game-score"><span>✅</span> <span id="mcqScore">0 / 5 benar</span></div>
+        </div>
+        <div class="instruction">
+          <b>Cara bermain:</b> setelah kamu memilih jawaban, jawaban yang benar langsung ditandai
+          dan muncul penjelasan singkat. Tekan <b>Next Question</b> untuk melanjutkan.
+        </div>
+        <div class="mcq-wrap" id="mcqWrap"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn btn-primary" data-goto="speaking">Lanjut ke Speaking Challenge →</button>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: SPEAKING ======================= -->
+  <section class="screen" id="screen-speaking">
+    <div class="screen-head">
+      <div class="eyebrow">🎤 Speaking Challenge</div>
+      <h2>Saatnya <em>Berbicara!</em></h2>
+      <p>Tantangan 60 detik: perkenalkan dirimu dalam Bahasa Inggris. Gunakan panduan kalimat di bawah agar percaya diri dan terstruktur.</p>
+    </div>
+
+    <div class="speak-grid">
+      <div class="speak-main">
+        <div class="speak-step">
+          <div class="ss-num">1</div>
+          <div>
+            <h4>Greet your listener</h4>
+            <p>Sapa pendengarmu dengan senyum dan suara yang jelas.</p>
+            <div class="frames" data-frames="greet"></div>
+          </div>
+        </div>
+
+        <div class="speak-step">
+          <div class="ss-num">2</div>
+          <div>
+            <h4>Give your personal information</h4>
+            <p>Sebutkan nama, usia, dan asal kota — boleh dikombinasikan.</p>
+            <div class="frames" data-frames="info"></div>
+          </div>
+        </div>
+
+        <div class="speak-step">
+          <div class="ss-num">3</div>
+          <div>
+            <h4>Share your hobbies &amp; close the introduction</h4>
+            <p>Tambahkan hal yang kamu sukai, lalu akhiri dengan ungkapan sopan.</p>
+            <div class="frames" data-frames="close"></div>
+          </div>
+        </div>
+
+        <div style="background:var(--yellow-soft);border:1.5px dashed #ffe08a;border-radius:16px;padding:16px 18px;margin-top:6px">
+          <h4 style="font-size:13.5px;font-weight:900;color:#7a5800;margin-bottom:6px">🌟 Contoh perkenalan lengkap (model)</h4>
+          <p style="font-size:13.5px;font-weight:700;line-height:1.65;color:#7d6415">
+            “Good morning, everyone! My name is Ayu Lestari. You can call me Ayu. I'm fifteen years old
+            and I'm from Makassar. I'm a student of class X-2 at SMA Negeri 1 Makassar. My hobby is
+            playing badminton and reading novels. Nice to meet you!”
+          </p>
+          <button class="btn btn-sm" style="margin-top:12px;background:#fff;color:#7a5800;border:1.5px solid #ffe08a" data-speak="Good morning, everyone! My name is Ayu Lestari. You can call me Ayu. I'm fifteen years old and I'm from Makassar. I'm a student of class X-2 at SMA Negeri 1 Makassar. My hobby is playing badminton and reading novels. Nice to meet you!">🔊 Dengarkan model</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="timer-card">
+          <h4>⏱️ Speaking Timer</h4>
+          <div class="timer-ring">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/>
+              <circle id="timerArc" cx="75" cy="75" r="64" fill="none" stroke="#ffc93c" stroke-width="11"
+                      stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="0"/>
+            </svg>
+            <div class="t-num" id="timerNum">60</div>
+          </div>
+          <p id="timerHint">Tekan Start, lalu mulai berbicara. Sampaikan semua informasi tentang dirimu.</p>
+          <div class="timer-actions">
+            <button class="btn btn-yellow btn-sm" id="timerStart">▶️ Start</button>
+            <button class="btn btn-sm" id="timerReset" style="background:rgba(255,255,255,.16);color:#fff">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:22px">
+          <h4 style="font-size:15px;font-weight:900;margin-bottom:4px">✅ Self-check setelah berbicara</h4>
+          <p style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:12px">Centang semua yang berhasil kamu lakukan.</p>
+          <div class="checklist" id="speakChecklist"></div>
+          <button class="btn btn-primary btn-sm" id="finishSpeaking" style="margin-top:14px;width:100%" disabled>Selesaikan Tantangan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SCREEN: FINAL QUIZ ======================= -->
+  <section class="screen" id="screen-quiz">
+    <div class="screen-head">
+      <div class="eyebrow">🏆 Final Quiz</div>
+      <h2>Uji Pemahamanmu, <em>10 Soal</em></h2>
+      <p>Tingkat kesulitan soal meningkat secara bertahap. Setelah selesai, kamu akan melihat skor akhir, pembahasan tiap soal, dan bagian mana yang perlu dipelajari lagi.</p>
+    </div>
+
+    <div class="quiz-intro" id="quizIntro">
+      <div class="qi-emoji">🏅</div>
+      <h3>Ready for the final quiz?</h3>
+      <p>Kerjakan 10 soal tanpa batas waktu. Setiap soal bernilai <b>10 poin</b> — jawab dengan teliti, karena pembahasan akan muncul di akhir.</p>
+      <div class="qi-facts">
+        <div class="qi-fact">📝 10 soal</div>
+        <div class="qi-fact">📈 Mudah → Sulit</div>
+        <div class="qi-fact">💡 Ada pembahasan</div>
+      </div>
+      <button class="btn btn-primary" id="startQuiz">🚀 Mulai Quiz</button>
+    </div>
+
+    <div class="game-card" id="quizRunner" style="display:none;max-width:860px;margin:0 auto">
+      <div class="game-head">
+        <div>
+          <h3>Final Quiz</h3>
+          <p class="sub">Pilih satu jawaban yang paling tepat.</p>
+        </div>
+        <div class="game-score"><span>🎯</span> <span id="quizLiveScore">0 benar</span></div>
+      </div>
+      <div class="instruction">Pilih jawabanmu, lalu baca pembahasannya. Tekan <b>Next Question</b> untuk melanjutkan ke soal berikutnya.</div>
+      <div id="quizMount"></div>
+    </div>
+
+    <div class="result-card" id="quizResult" style="display:none"></div>
+
+    <div id="quizAfter" style="display:none;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px">
+      <button class="btn btn-primary" data-goto="speaking">← Kembali ke Speaking</button>
+      <button class="btn btn-ghost" data-goto="home">🏠 Beranda</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER NAV ============================ -->
+<div class="footer-nav">
+  <div class="footer-inner">
+    <div class="footer-hint"><span class="fh-dot"></span><span id="footerHint">Bagian 1 dari 7 · Beranda</span></div>
+    <div class="footer-btns">
+      <button class="btn btn-ghost btn-sm" id="prevBtn">← Sebelumnya</button>
+      <button class="btn btn-primary btn-sm" id="nextBtn">Selanjutnya →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ TEACHER GUIDE MODAL ============================ -->
+<div class="modal-back" id="guideModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <button class="m-close" id="closeGuide" aria-label="Tutup">✕</button>
+    <h3 id="guideTitle">📋 Panduan Guru — Alur 45 Menit</h3>
+    <p class="m-sub">Media ini dirancang untuk pembelajaran tatap muka, blended, maupun belajar mandiri di rumah.</p>
+    <ol>
+      <li><b>Pembukaan (5 menit):</b> Tampilkan halaman <i>Beranda</i> di proyektor. Minta siswa menebak ungkapan apa yang dipakai kedua tokoh pada ilustrasi.</li>
+      <li><b>Tujuan &amp; Kosakata (10 menit):</b> Bacakan 10 kosakata bersama-sama. Klik ikon 🔊 pada tiap kartu untuk contoh pelafalan, lalu siswa menirukan (drilling) secara klasikal.</li>
+      <li><b>Ungkapan (10 menit):</b> Modelkan percakapan <i>Dika &amp; Sarah</i> dengan tombol <b>Putar percakapan</b>. Bagi siswa berpasangan untuk membaca dialog dengan peran masing-masing.</li>
+      <li><b>Latihan (10 menit):</b> Bagian <i>Latihan</i> dapat dikerjakan bersama di depan kelas untuk 2 aktivitas pertama, lalu siswa melanjutkan 2 aktivitas berikutnya secara mandiri atau berpasangan.</li>
+      <li><b>Speaking Challenge (5 menit):</b> Siswa menyusun perkenalan lisan menggunakan panduan kalimat dan merekam/menyampaikannya di depan pasangan. Pasangan menilai dengan daftar centang.</li>
+      <li><b>Final Quiz (5 menit):</b> Kerjakan 10 soal. Diskusikan soal yang banyak dijawab salah menggunakan bagian pembahasan.</li>
+    </ol>
+    <div style="margin-top:18px;background:var(--blue-softer);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:700;line-height:1.6;color:var(--blue-900)">
+      💡 <b>Tips:</b> Progres belajar tersimpan otomatis di perangkat siswa. Gunakan tombol <b>Ulangi</b> pada setiap aktivitas agar siswa bisa mencoba kembali tanpa kehilangan progres bagian lain.
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-ghost btn-sm" id="resetAllProgress">↺ Reset semua progres</button>
+      <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Gunakan sebelum memulai kelas baru.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0. STORAGE (safe in sandboxed iframes without localStorage)
+   ============================================================ */
+var store = (function(){
+  var mem = {};
+  try{
+    var t = "__probe__";
+    window.localStorage.setItem(t, "1");
+    window.localStorage.removeItem(t);
+    return window.localStorage;
+  }catch(e){
+    return {
+      getItem: function(k){ return Object.prototype.hasOwnProperty.call(mem,k) ? mem[k] : null; },
+      setItem: function(k,v){ mem[k] = String(v); },
+      removeItem: function(k){ delete mem[k]; }
+    };
+  }
+})();
+
+var KEY = "lgke_state_v1";
+var SECTIONS = ["home","objectives","vocab","expressions","activities","speaking","quiz"];
+var TRACKED  = ["objectives","vocab","expressions","activities","speaking","quiz"];
+var LABELS   = {home:"Beranda", objectives:"Tujuan Pembelajaran", vocab:"Kosakata", expressions:"Ungkapan",
+                activities:"Latihan Interaktif", speaking:"Speaking Challenge", quiz:"Final Quiz"};
+
+function freshState(){
+  return {
+    sections:{objectives:false, vocab:false, expressions:false, activities:false, speaking:false, quiz:false},
+    points:0,
+    learnedVocab:[],
+    games:{matching:false, scramble:false, dialogue:false, mcq:false},
+    speakChecks:[],
+    quizBest:null
+  };
+}
+var state = freshState();
+try{
+  var raw = store.getItem(KEY);
+  if(raw){
+    var parsed = JSON.parse(raw);
+    if(parsed && parsed.sections) state = Object.assign(freshState(), parsed);
+  }
+}catch(e){ state = freshState(); }
+
+function save(){
+  try{ store.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ============================================================
+   1. SMALL HELPERS
+   ============================================================ */
+function el(tag, cls, html){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html != null) n.innerHTML = html;
+  return n;
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ---------- Toast ---------- */
+var toastWrap = document.getElementById("toast-wrap");
+function toast(msg, kind){
+  var t = el("div", "toast" + (kind ? " " + kind : ""), msg);
+  toastWrap.appendChild(t);
+  setTimeout(function(){
+    t.classList.add("out");
+    setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 320);
+  }, 2100);
+}
+
+/* ---------- Confetti ---------- */
+function confetti(n){
+  var wrap = document.getElementById("confetti");
+  var colors = ["#2563eb","#ffc93c","#3b82f6","#12a150","#7c3aed","#ff8a3d"];
+  for(var i=0;i<(n||60);i++){
+    var c = el("div","conf");
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay = (Math.random()*0.5) + "s";
+    c.style.animationDuration = (1.8 + Math.random()*1.2) + "s";
+    c.style.width = (6 + Math.random()*7) + "px";
+    c.style.height = (9 + Math.random()*9) + "px";
+    wrap.appendChild(c);
+    (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 3400); })(c);
+  }
+}
+
+/* ---------- Speech synthesis ---------- */
+var canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+var voiceList = [];
+function loadVoices(){
+  if(!canSpeak) return;
+  try{ voiceList = window.speechSynthesis.getVoices() || []; }catch(e){ voiceList = []; }
+}
+if(canSpeak){
+  loadVoices();
+  try{ window.speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+}
+function speak(text, btn){
+  if(!canSpeak){ toast("Browser ini belum mendukung audio. Baca panduan fonetiknya, ya!", "bad"); return; }
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  var u = new SpeechSynthesisUtterance(String(text));
+  u.lang = "en-US";
+  u.rate = 0.9;
+  u.pitch = 1.03;
+  if(!voiceList.length) loadVoices();
+  var v = null;
+  for(var i=0;i<voiceList.length;i++){
+    if(/^en[-_](US|GB)/i.test(voiceList[i].lang)){ v = voiceList[i]; break; }
+  }
+  if(!v){ for(var j=0;j<voiceList.length;j++){ if(/^en/i.test(voiceList[j].lang)){ v = voiceList[j]; break; } } }
+  if(v) u.voice = v;
+  if(btn){
+    btn.classList.add("speaking");
+    var clear = function(){ btn.classList.remove("speaking"); };
+    u.onend = clear; u.onerror = clear;
+    setTimeout(clear, 9000);
+  }
+  try{ window.speechSynthesis.speak(u); }catch(e){ toast("Audio tidak dapat diputar.", "bad"); }
+}
+
+/* ============================================================
+   2. NAVIGATION & PROGRESS
+   ============================================================ */
+var currentScreen = "home";
+var navButtons = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+
+function sectionIndex(id){ return SECTIONS.indexOf(id); }
+
+function completeSection(id, opts){
+  opts = opts || {};
+  if(TRACKED.indexOf(id) === -1) return;
+  if(!state.sections[id]){
+    state.sections[id] = true;
+    save();
+    updateUI();
+    if(!opts.silent){
+      toast(opts.msg || ("✅ Bagian “" + LABELS[id] + "” selesai!"), "good");
+      confetti(26);
+    }
+  }else{
+    updateUI();
+  }
+}
+
+function completedCount(){
+  var c = 0;
+  TRACKED.forEach(function(k){ if(state.sections[k]) c++; });
+  return c;
+}
+
+function updateUI(){
+  /* progress */
+  var pct = Math.round(completedCount() / TRACKED.length * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("progressTrack").setAttribute("aria-valuenow", pct);
+
+  /* score */
+  document.getElementById("scoreValue").textContent = state.points;
+
+  /* nav pills */
+  navButtons.forEach(function(b){
+    var id = b.getAttribute("data-target");
+    b.classList.toggle("active", id === currentScreen);
+    b.classList.toggle("done", !!state.sections[id]);
+  });
+
+  /* keep the active pill visible in the scrolling nav */
+  var navEl = document.getElementById("mainNav");
+  var activePill = navEl ? navEl.querySelector(".nav-btn.active") : null;
+  if(navEl && activePill && navEl.scrollWidth > navEl.clientWidth){
+    var targetLeft = activePill.offsetLeft - (navEl.clientWidth - activePill.offsetWidth) / 2;
+    try{ navEl.scrollTo({left: Math.max(0, targetLeft), behavior:"smooth"}); }catch(e){ navEl.scrollLeft = Math.max(0, targetLeft); }
+  }
+
+  /* footer */
+  var idx = sectionIndex(currentScreen);
+  document.getElementById("footerHint").textContent =
+    "Bagian " + (idx+1) + " dari " + SECTIONS.length + " · " + LABELS[currentScreen];
+  document.getElementById("prevBtn").disabled = idx <= 0;
+  document.getElementById("nextBtn").disabled = idx >= SECTIONS.length - 1;
+  document.getElementById("nextBtn").textContent = idx >= SECTIONS.length - 1 ? "Selesai ✓" : "Selanjutnya →";
+}
+
+function addPoints(n){
+  state.points += n;
+  save();
+  var chip = document.getElementById("scoreChip");
+  document.getElementById("scoreValue").textContent = state.points;
+  chip.style.transform = "scale(1.12)";
+  setTimeout(function(){ chip.style.transform = ""; }, 220);
+}
+
+function goTo(id, opts){
+  if(SECTIONS.indexOf(id) === -1) return;
+  opts = opts || {};
+  var prev = currentScreen;
+  currentScreen = id;
+  Array.prototype.forEach.call(document.querySelectorAll(".screen"), function(s){
+    s.classList.toggle("active", s.id === "screen-" + id);
+  });
+  updateUI();
+  if(!opts.silent){
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  if(id === "objectives" || id === "expressions"){
+    completeSection(id, {silent:true});
+  }
+  if(id === "quiz" && prev !== "quiz"){ refreshQuizIntro(); }
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+}
+
+navButtons.forEach(function(b){
+  b.addEventListener("click", function(){ goTo(b.getAttribute("data-target")); });
+});
+document.getElementById("brandHome").addEventListener("click", function(){ goTo("home"); });
+document.getElementById("prevBtn").addEventListener("click", function(){
+  var i = sectionIndex(currentScreen); if(i > 0) goTo(SECTIONS[i-1]);
+});
+document.getElementById("nextBtn").addEventListener("click", function(){
+  var i = sectionIndex(currentScreen);
+  if(i < SECTIONS.length - 1){
+    completeSection(currentScreen);
+    goTo(SECTIONS[i+1]);
+  }
+});
+document.getElementById("startBtn").addEventListener("click", function(){ goTo("objectives"); });
+
+/* generic "Lanjut" buttons */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-goto]") : null;
+  if(btn){
+    completeSection(currentScreen);
+    goTo(btn.getAttribute("data-goto"));
+  }
+  var sp = e.target.closest ? e.target.closest("[data-speak]") : null;
+  if(sp){ speak(sp.getAttribute("data-speak"), sp); }
+});
+
+/* teacher guide modal */
+var guideModal = document.getElementById("guideModal");
+document.getElementById("guideBtn").addEventListener("click", function(){ guideModal.classList.add("open"); });
+document.getElementById("closeGuide").addEventListener("click", function(){ guideModal.classList.remove("open"); });
+guideModal.addEventListener("click", function(e){ if(e.target === guideModal) guideModal.classList.remove("open"); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") guideModal.classList.remove("open"); });
+document.getElementById("resetAllProgress").addEventListener("click", function(){
+  state = freshState();
+  save();
+  try{ store.removeItem(KEY); }catch(e){}
+  guideModal.classList.remove("open");
+  location.reload();
+});
+
+/* ============================================================
+   3. CONTENT DATA
+   ============================================================ */
+var VOCAB = [
+  {w:"Name",          p:"/neɪm/",            id:"nama",                e:"My name is Ayu Lestari.",                  ico:"🪪"},
+  {w:"Age",           p:"/eɪdʒ/",            id:"usia",                e:"My age is fifteen.",                       ico:"🎂"},
+  {w:"Hometown",      p:"/ˈhəʊm.taʊn/",      id:"kota asal",           e:"My hometown is Makassar.",                 ico:"🏙️"},
+  {w:"Address",       p:"/əˈdres/",          id:"alamat",              e:"My address is Jl. Ahmad Yani No. 10.",     ico:"🏠"},
+  {w:"Hobby",         p:"/ˈhɒb.i/",          id:"hobi, kegemaran",     e:"My hobby is playing badminton.",           ico:"🏸"},
+  {w:"Nationality",   p:"/ˌnæʃ.əˈnæl.ə.ti/", id:"kebangsaan",          e:"My nationality is Indonesian.",            ico:"🇮🇩"},
+  {w:"Occupation",    p:"/ˌɒk.jəˈpeɪ.ʃən/",  id:"pekerjaan",           e:"My father's occupation is a teacher.",     ico:"💼"},
+  {w:"Sibling",       p:"/ˈsɪb.lɪŋ/",        id:"saudara kandung",     e:"I have one sibling, a younger sister.",    ico:"👦"},
+  {w:"Classmate",     p:"/ˈklɑːs.meɪt/",     id:"teman sekelas",       e:"Bima is my classmate.",                    ico:"🎒"},
+  {w:"Nickname",      p:"/ˈnɪk.neɪm/",       id:"nama panggilan",      e:"My nickname is Ayu.",                      ico:"⭐"}
+];
+
+var EXPRESSIONS = {
+  ask:[
+    {en:"What's your name?",                 id:"Siapa namamu?"},
+    {en:"Where are you from?",               id:"Kamu berasal dari mana?"},
+    {en:"How old are you?",                  id:"Berapa usiamu?"},
+    {en:"What are your hobbies?",            id:"Apa saja hobimu?"},
+    {en:"What do you do in your free time?", id:"Apa yang kamu lakukan di waktu luang?"},
+    {en:"Where do you live?",                id:"Di mana kamu tinggal?"}
+  ],
+  self:[
+    {en:"My name is Ayu Lestari.",           id:"Nama saya Ayu Lestari."},
+    {en:"You can call me Ayu.",              id:"Kamu bisa memanggil saya Ayu."},
+    {en:"I'm from Makassar.",                id:"Saya berasal dari Makassar."},
+    {en:"I'm fifteen years old.",            id:"Saya berusia lima belas tahun."},
+    {en:"I'm a student of class X-2.",       id:"Saya siswa kelas X-2."},
+    {en:"My hobby is playing badminton.",    id:"Hobi saya bermain bulu tangkis."}
+  ],
+  others:[
+    {en:"This is my friend, Bima.",                   id:"Ini teman saya, Bima."},
+    {en:"I'd like you to meet Rani.",                 id:"Saya ingin kamu berkenalan dengan Rani."},
+    {en:"Have you met Dika?",                         id:"Apakah kamu sudah bertemu Dika?"},
+    {en:"Let me introduce you to my sister.",         id:"Izinkan saya memperkenalkanmu kepada saudari saya."},
+    {en:"He is my classmate.",                        id:"Dia teman sekelas saya."}
+  ],
+  resp:[
+    {en:"Nice to meet you.",                 id:"Senang berkenalan denganmu."},
+    {en:"Nice to meet you, too.",            id:"Senang berkenalan denganmu juga."},
+    {en:"Pleased to meet you.",              id:"Senang berjumpa denganmu."},
+    {en:"It's a pleasure to meet you.",      id:"Suatu kehormatan bisa berkenalan denganmu."},
+    {en:"How do you do?",                    id:"Salam kenal. (formal)"}
+  ]
+};
+
+var DIALOGUE = [
+  {who:"Dika",  av:"D", cls:"a", side:"left",  en:"Hi! I'm Dika. What's your name?", id:"Hai! Aku Dika. Siapa namamu?"},
+  {who:"Sarah", av:"S", cls:"b", side:"right", en:"Hello, Dika. My name is Sarah. Nice to meet you.", id:"Halo, Dika. Namaku Sarah. Senang berkenalan denganmu."},
+  {who:"Dika",  av:"D", cls:"a", side:"left",  en:"Nice to meet you too, Sarah. Where are you from?", id:"Senang berkenalan denganmu juga, Sarah. Kamu dari mana?"},
+  {who:"Sarah", av:"S", cls:"b", side:"right", en:"I'm from Bandung, but I live in Makassar now. And you?", id:"Aku dari Bandung, tetapi sekarang tinggal di Makassar. Kalau kamu?"},
+  {who:"Dika",  av:"D", cls:"a", side:"left",  en:"I'm from Makassar. I'm fifteen years old. How old are you?", id:"Aku dari Makassar. Umurku lima belas tahun. Berapa umurmu?"},
+  {who:"Sarah", av:"S", cls:"b", side:"right", en:"I'm fifteen too. What are your hobbies?", id:"Umurku juga lima belas. Apa saja hobimu?"},
+  {who:"Dika",  av:"D", cls:"a", side:"left",  en:"I love playing badminton and reading comics. How about you?", id:"Aku suka bermain bulu tangkis dan membaca komik. Kalau kamu?"},
+  {who:"Sarah", av:"S", cls:"b", side:"right", en:"I enjoy singing and taking photos. Maybe we can join the same club!", id:"Aku suka menyanyi dan memotret. Mungkin kita bisa ikut klub yang sama!"},
+  {who:"Dika",  av:"D", cls:"a", side:"left",  en:"That sounds great! By the way, this is my friend, Bima. He's our classmate.", id:"Kedengarannya seru! Ngomong-ngomong, ini temanku, Bima. Dia teman sekelas kita."},
+  {who:"Sarah", av:"S", cls:"b", side:"right", en:"Hi, Bima. Nice to meet you.", id:"Hai, Bima. Senang berkenalan denganmu."},
+  {who:"Bima",  av:"B", cls:"c", side:"left",  en:"Nice to meet you too, Sarah. Welcome to our class!", id:"Senang berkenalan denganmu juga, Sarah. Selamat datang di kelas kami!"}
+];
+
+/* ============================================================
+   4. VOCABULARY SECTION
+   ============================================================ */
+var vocabGrid = document.getElementById("vocabGrid");
+
+function renderVocab(){
+  vocabGrid.innerHTML = "";
+  VOCAB.forEach(function(v, i){
+    var learned = state.learnedVocab.indexOf(v.w) !== -1;
+    var card = el("div", "vocab-card" + (learned ? " learned" : ""));
+    card.style.animation = "screenIn .45s cubic-bezier(.22,1,.36,1) both";
+    card.style.animationDelay = (i * 0.04) + "s";
+    card.innerHTML =
+      '<div class="vc-emoji">' + v.ico + '</div>' +
+      '<div class="vc-word">' + v.w + '</div>' +
+      '<div class="vc-phon">' + v.p + '</div>' +
+      '<div class="vc-mean">' + v.id + '</div>' +
+      '<div class="vc-ex">“' + esc(v.e) + '”</div>' +
+      '<div class="vc-foot">' +
+        '<button class="icon-btn" data-word="' + esc(v.w) + '" aria-label="Dengarkan ' + v.w + '">🔊</button>' +
+        '<button class="vc-learn">' + (learned ? "✓ Sudah paham" : "Sudah paham") + '</button>' +
+      '</div>';
+
+    card.querySelector(".icon-btn").addEventListener("click", function(e){
+      speak(v.w + ". " + v.e, e.currentTarget);
+    });
+    card.querySelector(".vc-learn").addEventListener("click", function(){
+      toggleVocab(v.w, card);
+    });
+    vocabGrid.appendChild(card);
+  });
+  updateVocabMeter();
+}
+
+function updateVocabMeter(){
+  var n = state.learnedVocab.length;
+  document.getElementById("vocabMeterText").textContent = n + "/" + VOCAB.length;
+  document.getElementById("vocabMeterFill").style.width = (n / VOCAB.length * 100) + "%";
+}
+
+function toggleVocab(word, card){
+  var i = state.learnedVocab.indexOf(word);
+  if(i === -1){
+    state.learnedVocab.push(word);
+    card.classList.add("learned");
+    card.querySelector(".vc-learn").textContent = "✓ Sudah paham";
+    addPoints(5);
+  }else{
+    state.learnedVocab.splice(i, 1);
+    card.classList.remove("learned");
+    card.querySelector(".vc-learn").textContent = "Sudah paham";
+    state.points = Math.max(0, state.points - 5);
+  }
+  save();
+  updateVocabMeter();
+  if(state.learnedVocab.length === VOCAB.length){
+    completeSection("vocab");
+    toast("🎉 Semua kosakata sudah kamu pelajari!", "good");
+    confetti(50);
+  }
+}
+
+var playingAll = false;
+document.getElementById("playAllVocabulary").addEventListener("click", function(e){
+  var btn = e.currentTarget;
+  if(!canSpeak){ toast("Browser ini belum mendukung audio.", "bad"); return; }
+  if(playingAll){
+    playingAll = false;
+    try{ window.speechSynthesis.cancel(); }catch(err){}
+    btn.textContent = "🔊 Dengarkan semua";
+    return;
+  }
+  playingAll = true;
+  btn.textContent = "⏹️ Hentikan";
+  var i = 0;
+  function next(){
+    if(!playingAll) return;
+    if(i >= VOCAB.length){ playingAll = false; btn.textContent = "🔊 Dengarkan semua"; return; }
+    var v = VOCAB[i];
+    try{ window.speechSynthesis.cancel(); }catch(err){}
+    var u = new SpeechSynthesisUtterance(v.w + ".");
+    u.lang = "en-US"; u.rate = 0.82;
+    u.onend = function(){ i++; setTimeout(next, 280); };
+    u.onerror = function(){ i++; setTimeout(next, 280); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+});
+
+document.getElementById("resetVocab").addEventListener("click", function(){
+  state.points = Math.max(0, state.points - (state.learnedVocab.length * 5));
+  state.learnedVocab = [];
+  save(); renderVocab(); updateUI();
+  toast("Kosakata diulang dari awal. Ayo pelajari lagi!", "good");
+});
+
+/* ============================================================
+   5. EXPRESSIONS SECTION
+   ============================================================ */
+function renderExpressions(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-list]"), function(box){
+    var key = box.getAttribute("data-list");
+    var items = EXPRESSIONS[key] || [];
+    box.innerHTML = "";
+    items.forEach(function(it){
+      var row = el("button", "expr-row",
+        '<span class="er-txt">' + esc(it.en) + '<span class="er-id">' + esc(it.id) + '</span></span>' +
+        '<span class="er-play">🔊</span>');
+      row.addEventListener("click", function(){ speak(it.en, row.querySelector(".er-play")); });
+      box.appendChild(row);
+    });
+  });
+}
+
+/* ---------- Sample dialogue ---------- */
+var chatBox = document.getElementById("chatBox");
+var showTranslation = true;
+var dialoguePlayed = false;
+
+function renderDialogue(){
+  chatBox.innerHTML = "";
+  DIALOGUE.forEach(function(line, i){
+    var row = el("div", "chat-line" + (line.side === "right" ? " right" : ""));
+    row.style.animationDelay = (i * 0.05) + "s";
+    row.innerHTML =
+      '<div class="avatar ' + line.cls + '">' + line.av + '</div>' +
+      '<div class="bubble">' +
+        '<div class="who">' + line.who + '</div>' +
+        '<div class="say">' + esc(line.en) + '</div>' +
+        (showTranslation ? '<div class="say-id">' + esc(line.id) + '</div>' : '') +
+      '</div>';
+    var bubble = row.querySelector(".bubble");
+    bubble.style.cursor = "pointer";
+    bubble.setAttribute("title", "Klik untuk mendengarkan");
+    bubble.addEventListener("click", function(){ speak(line.en, bubble); });
+    chatBox.appendChild(row);
+  });
+}
+
+document.getElementById("toggleTranslate").addEventListener("click", function(e){
+  showTranslation = !showTranslation;
+  e.currentTarget.textContent = showTranslation ? "👁️ Sembunyikan arti" : "👁️ Tampilkan arti";
+  renderDialogue();
+});
+
+document.getElementById("playDialogue").addEventListener("click", function(){
+  if(!canSpeak){ toast("Browser ini belum mendukung audio. Baca dialognya bersama temanmu, ya!", "bad"); return; }
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "⏳ Memutar…";
+  dialoguePlayed = true;
+  completeSection("expressions");
+  var bubbles = chatBox.querySelectorAll(".bubble");
+  var i = 0;
+  function step(){
+    if(i >= DIALOGUE.length){
+      btn.disabled = false;
+      btn.textContent = "▶️ Putar percakapan";
+      Array.prototype.forEach.call(bubbles, function(b){ b.style.background = ""; b.style.borderColor = ""; });
+      return;
+    }
+    Array.prototype.forEach.call(bubbles, function(b){ b.style.background = ""; b.style.borderColor = ""; });
+    var idx = i;
+    if(bubbles[idx]){
+      bubbles[idx].style.background = "#fff3c4";
+      bubbles[idx].style.borderColor = "#ffd75e";
+      bubbles[idx].scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    try{ window.speechSynthesis.cancel(); }catch(err){}
+    var u = new SpeechSynthesisUtterance(DIALOGUE[idx].en);
+    u.lang = "en-US"; u.rate = 0.88;
+    u.onend = function(){ i++; setTimeout(step, 320); };
+    u.onerror = function(){ i++; setTimeout(step, 320); };
+    window.speechSynthesis.speak(u);
+  }
+  step();
+});
+
+/* ============================================================
+   6. REUSABLE QUIZ ENGINE (used by MCQ practice + Final Quiz)
+   ============================================================ */
+function createQuiz(opts){
+  var mount = opts.mount;
+  var questions = opts.questions;
+  var mode = opts.mode || "practice";
+  var onFinish = opts.onFinish || function(){};
+  var onAnswer = opts.onAnswer || function(){};
+
+  var idx = 0, correct = 0, log = [], answered = false;
+
+  function render(){
+    var q = questions[idx];
+    answered = false;
+    mount.innerHTML = "";
+
+    var meta = el("div", "mcq-meta",
+      "<span>Soal " + (idx+1) + " dari " + questions.length + "</span>" +
+      (q.level ? "<span>" + q.level + "</span>" : "<span>Practice</span>"));
+    mount.appendChild(meta);
+
+    var track = el("div", "q-track", '<div class="fill" style="width:' + (idx / questions.length * 100) + '%"></div>');
+    mount.appendChild(track);
+
+    var qText = el("div", "q-text", q.q);
+    mount.appendChild(qText);
+
+    var optWrap = el("div", "options");
+    var letters = ["A","B","C","D"];
+    var optButtons = [];
+    q.options.forEach(function(opt, i){
+      var b = el("button", "option",
+        '<span class="letter">' + letters[i] + '</span><span>' + esc(opt) + '</span>');
+      b.addEventListener("click", function(){ choose(i); });
+      optWrap.appendChild(b);
+      optButtons.push(b);
+    });
+    mount.appendChild(optWrap);
+
+    var fb = el("div", "feedback");
+    mount.appendChild(fb);
+
+    var actions = el("div", "q-actions");
+    var nextBtn = el("button", "btn btn-primary btn-sm",
+      idx === questions.length - 1 ? "Lihat Hasil 🏆" : "Next Question →");
+    nextBtn.disabled = true;
+    nextBtn.addEventListener("click", next);
+    actions.appendChild(nextBtn);
+    mount.appendChild(actions);
+
+    function choose(i){
+      if(answered) return;
+      answered = true;
+      var isRight = (i === q.answer);
+      if(isRight) correct++;
+      log.push({q:q, chosen:i, right:isRight});
+
+      optButtons.forEach(function(b, bi){
+        b.classList.add("locked");
+        if(bi === q.answer) b.classList.add("correct");
+        else if(bi === i) b.classList.add("wrong");
+        else b.classList.add("dim");
+      });
+
+      fb.className = "feedback show " + (isRight ? "good" : "bad");
+      fb.innerHTML = '<span class="fb-ico">' + (isRight ? "✅" : "💡") + '</span>' +
+        '<span><b>' + (isRight ? "Tepat sekali! " : "Belum tepat. Jawaban yang benar: " + letters[q.answer] + ". ") + '</b>' +
+        (q.explain || "") + '</span>';
+
+      track.querySelector(".fill").style.width = ((idx + 1) / questions.length * 100) + "%";
+      var fr = fb.getBoundingClientRect();
+      if(fr.bottom > window.innerHeight - 90){
+        window.scrollBy({top: Math.min(fr.bottom - window.innerHeight + 110, 320), behavior:"smooth"});
+      }
+      nextBtn.disabled = false;
+      nextBtn.focus({preventScroll:true});
+      onAnswer(isRight, i, idx);
+    }
+  }
+
+  function next(){
+    if(idx < questions.length - 1){
+      idx++;
+      render();
+      var y = mount.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({top: Math.max(0,y), behavior:"smooth"});
+    }else{
+      onFinish(correct, questions.length, log);
+    }
+  }
+
+  function start(){
+    idx = 0; correct = 0; log = [];
+    render();
+  }
+
+  return {start:start, get correct(){ return correct; }, get log(){ return log; }};
+}
+
+/* ============================================================
+   7. ACTIVITY 1 — MATCHING
+   ============================================================ */
+var MATCH_PAIRS = [
+  {w:"Name",       m:"nama"},
+  {w:"Hometown",   m:"kota asal"},
+  {w:"Age",        m:"usia"},
+  {w:"Hobby",      m:"hobi"},
+  {w:"Sibling",    m:"saudara kandung"},
+  {w:"Classmate",  m:"teman sekelas"}
+];
+var matchLeftBox  = document.getElementById("matchLeft");
+var matchRightBox = document.getElementById("matchRight");
+var matchFeedback = document.getElementById("matchFeedback");
+var matchSelected = null;
+var matchDone = [];
+var matchAwarded = [];
+
+function renderMatching(){
+  matchDone = [];
+  matchSelected = null;
+  matchLeftBox.innerHTML = "";
+  matchRightBox.innerHTML = "";
+  matchFeedback.className = "feedback";
+
+  shuffle(MATCH_PAIRS).forEach(function(p){
+    var b = el("button", "match-item", p.w);
+    b.setAttribute("data-w", p.w);
+    b.setAttribute("data-m", p.m);
+    b.addEventListener("click", function(){ pickWord(b); });
+    matchLeftBox.appendChild(b);
+  });
+  shuffle(MATCH_PAIRS).forEach(function(p){
+    var b = el("button", "match-item", p.m);
+    b.setAttribute("data-w", p.w);
+    b.setAttribute("data-m", p.m);
+    b.addEventListener("click", function(){ pickMeaning(b); });
+    matchRightBox.appendChild(b);
+  });
+  updateMatchScore();
+}
+
+function updateMatchScore(){
+  document.getElementById("matchScore").textContent = matchDone.length + " / " + MATCH_PAIRS.length + " pasangan";
+}
+
+function pickWord(btn){
+  if(btn.classList.contains("done")) return;
+  Array.prototype.forEach.call(matchLeftBox.children, function(c){ c.classList.remove("sel"); });
+  btn.classList.add("sel");
+  matchSelected = btn;
+}
+
+function pickMeaning(btn){
+  if(btn.classList.contains("done")) return;
+  if(!matchSelected){
+    matchFeedback.className = "feedback show info";
+    matchFeedback.innerHTML = '<span class="fb-ico">👆</span><span>Pilih dulu salah satu kata Bahasa Inggris di kolom kiri, ya.</span>';
+    return;
+  }
+  var ok = (matchSelected.getAttribute("data-w") === btn.getAttribute("data-w"));
+  if(ok){
+    matchSelected.classList.remove("sel");
+    matchSelected.classList.add("done");
+    btn.classList.add("done");
+    matchDone.push(btn.getAttribute("data-w"));
+    if(matchAwarded.indexOf(btn.getAttribute("data-w")) === -1){
+      matchAwarded.push(btn.getAttribute("data-w"));
+      addPoints(5);
+    }
+    matchFeedback.className = "feedback show good";
+    matchFeedback.innerHTML = '<span class="fb-ico">✅</span><span><b>Tepat!</b> “' + matchSelected.textContent +
+      '” berarti “' + btn.textContent + '”.</span>';
+    matchSelected = null;
+    updateMatchScore();
+    if(matchDone.length === MATCH_PAIRS.length){
+      matchFeedback.innerHTML = '<span class="fb-ico">🎉</span><span><b>Hebat!</b> Semua pasangan sudah benar. Kamu siap lanjut ke latihan berikutnya.</span>';
+      finishGame("matching");
+      confetti(60);
+    }
+  }else{
+    var w = matchSelected, m = btn;
+    w.classList.add("wrong"); m.classList.add("wrong");
+    matchFeedback.className = "feedback show bad";
+    matchFeedback.innerHTML = '<span class="fb-ico">❌</span><span><b>Belum tepat.</b> “' + m.textContent +
+      '” bukan arti dari “' + w.textContent + '”. Coba ingat kembali kartu kosakatanya.</span>';
+    setTimeout(function(){
+      w.classList.remove("wrong"); m.classList.remove("wrong");
+    }, 500);
+  }
+}
+
+document.getElementById("matchReset").addEventListener("click", function(){ renderMatching(); });
+
+/* ============================================================
+   8. ACTIVITY 2 — SCRAMBLED SENTENCES
+   ============================================================ */
+var SCRAMBLE = [
+  {words:["My","name","is","Rani."],                 tr:"Namaku Rani."},
+  {words:["I","am","fifteen","years","old."],        tr:"Saya berusia lima belas tahun."},
+  {words:["Where","are","you","from?"],              tr:"Kamu berasal dari mana?"},
+  {words:["Nice","to","meet","you."],                tr:"Senang berkenalan denganmu."},
+  {words:["This","is","my","new","friend."],         tr:"Ini teman baru saya."}
+];
+var scrambleArea = document.getElementById("scrambleArea");
+var scIdx = 0, scDone = 0, scChecked = false;
+var solvedScramble = [];
+
+function renderScramble(){
+  var item = SCRAMBLE[scIdx];
+  scChecked = false;
+  scrambleArea.innerHTML = "";
+
+  var card = el("div", "scramble-card");
+  card.appendChild(el("div", "scramble-label",
+    "Soal " + (scIdx+1) + " dari " + SCRAMBLE.length + " · Susun kalimat berikut"));
+
+  var slot = el("div", "slot-row");
+  slot.id = "scrambleSlot";
+  card.appendChild(slot);
+
+  var bank = el("div", "word-bank");
+  bank.id = "scrambleBank";
+  card.appendChild(bank);
+  scrambleArea.appendChild(card);
+
+  var actions = el("div", "scramble-actions");
+  var checkBtn = el("button", "btn btn-primary btn-sm", "✔️ Check");
+  var resetBtn = el("button", "btn btn-ghost btn-sm", "↺ Reset");
+  var hintBtn  = el("button", "btn btn-soft btn-sm", "💡 Bantuan");
+  var nextBtn  = el("button", "btn btn-yellow btn-sm", "Next Sentence →");
+  nextBtn.style.display = "none";
+  actions.appendChild(checkBtn);
+  actions.appendChild(resetBtn);
+  actions.appendChild(hintBtn);
+  actions.appendChild(nextBtn);
+  scrambleArea.appendChild(actions);
+
+  var fb = el("div", "feedback");
+  fb.id = "scrambleFeedback";
+  scrambleArea.appendChild(fb);
+
+  var pool = shuffle(item.words);
+  pool.forEach(function(word, i){
+    var chip = el("button", "word-chip", word);
+    chip.setAttribute("data-text", word);
+    chip.addEventListener("click", function(){ moveChip(chip, slot, bank); });
+    bank.appendChild(chip);
+  });
+
+  checkBtn.addEventListener("click", function(){
+    var chips = slot.querySelectorAll(".word-chip");
+    if(chips.length < item.words.length){
+      fb.className = "feedback show info";
+      fb.innerHTML = '<span class="fb-ico">🧩</span><span>Susun dulu semua kata di baris jawaban, ya.</span>';
+      return;
+    }
+    var guess = Array.prototype.map.call(chips, function(c){ return c.getAttribute("data-text"); }).join(" ");
+    var target = item.words.join(" ");
+    if(guess === target){
+      slot.classList.add("ok");
+      fb.className = "feedback show good";
+      fb.innerHTML = '<span class="fb-ico">✅</span><span><b>Benar!</b> “' + item.words.join(" ") +
+        '” berarti “' + item.tr + '”.</span>';
+      if(!scChecked){
+        scChecked = true;
+        if(solvedScramble.indexOf(scIdx) === -1){ solvedScramble.push(scIdx); addPoints(10); }
+        scDone = solvedScramble.length;
+      }
+      document.getElementById("scrambleScore").textContent = scDone + " / " + SCRAMBLE.length + " kalimat";
+      checkBtn.disabled = true;
+      Array.prototype.forEach.call(chips, function(c){ c.disabled = true; });
+      nextBtn.style.display = "inline-flex";
+      if(scIdx === SCRAMBLE.length - 1){ nextBtn.textContent = "Selesai 🎉"; }
+      nextBtn.focus({preventScroll:true});
+      if(scDone === SCRAMBLE.length){ finishGame("scramble"); confetti(50); }
+    }else{
+      slot.classList.add("no");
+      fb.className = "feedback show bad";
+      fb.innerHTML = '<span class="fb-ico">❌</span><span><b>Belum tepat.</b> Perhatikan urutan: kalimat Bahasa Inggris biasanya dimulai dengan subjek, lalu kata kerja/to be. Coba tukar posisi katanya.</span>';
+      setTimeout(function(){ slot.classList.remove("no"); }, 600);
+    }
+  });
+
+  resetBtn.addEventListener("click", function(){ renderScramble(); });
+
+  hintBtn.addEventListener("click", function(){
+    fb.className = "feedback show info";
+    fb.innerHTML = '<span class="fb-ico">💡</span><span><b>Petunjuk:</b> kalimat dimulai dengan “' +
+      item.words[0] + '” dan diakhiri dengan “' + item.words[item.words.length-1] + '”.</span>';
+  });
+
+  nextBtn.addEventListener("click", function(){
+    if(scIdx < SCRAMBLE.length - 1){
+      scIdx++;
+      renderScramble();
+    }else{
+      toast("🎉 Semua kalimat sudah kamu susun!", "good");
+      goTo("activities");
+      switchTab("dialogue");
+    }
+  });
+}
+
+function moveChip(chip, slot, bank){
+  if(chip.disabled) return;
+  if(chip.parentNode === bank){
+    slot.appendChild(chip);
+    chip.classList.add("placed");
+  }else{
+    bank.appendChild(chip);
+    chip.classList.remove("placed");
+  }
+  var fb = document.getElementById("scrambleFeedback");
+  if(fb) fb.className = "feedback";
+  slot.classList.remove("ok","no");
+}
+
+/* ============================================================
+   9. ACTIVITY 3 — COMPLETE THE DIALOGUE
+   ============================================================ */
+var blanks = Array.prototype.slice.call(document.querySelectorAll("#fillDialogue .blank"));
+var wordBank = document.getElementById("wordBank");
+var dialogueFeedback = document.getElementById("dialogueFeedback");
+var activeBlank = null;
+var dialogueAwarded = false;
+
+function renderWordBank(){
+  wordBank.innerHTML = "";
+  shuffle(["name","from","hobbies","meet","name"]).forEach(function(word){
+    var b = el("button", "wb-chip", word);
+    b.setAttribute("data-word", word);
+    b.addEventListener("click", function(){ placeWord(b); });
+    wordBank.appendChild(b);
+  });
+}
+
+function resetDialogueFill(){
+  blanks.forEach(function(b){
+    b.textContent = "…";
+    b.className = "blank";
+    b.removeAttribute("data-filled");
+    b.disabled = false;
+  });
+  renderWordBank();
+  activeBlank = null;
+  dialogueFeedback.className = "feedback";
+  document.getElementById("dialogueScore").textContent = "0 / 5 bagian benar";
+}
+
+function placeWord(chip){
+  if(chip.classList.contains("used")) return;
+  var target = activeBlank;
+  if(!target || target.getAttribute("data-filled")){
+    for(var i=0;i<blanks.length;i++){
+      if(!blanks[i].getAttribute("data-filled")){ target = blanks[i]; break; }
+    }
+  }
+  if(!target){ toast("Semua kotak sudah terisi. Klik kotak untuk mengembalikan kata.", "bad"); return; }
+
+  target.textContent = chip.getAttribute("data-word");
+  target.setAttribute("data-filled", chip.getAttribute("data-word"));
+  target.classList.add("filled");
+  target.classList.remove("sel");
+  chip.classList.add("used");
+  target.setAttribute("data-chip", chip.getAttribute("data-word"));
+  chip.setAttribute("data-used-by", "");
+  target._chip = chip;
+  activeBlank = null;
+
+  /* select next empty blank automatically */
+  for(var j=0;j<blanks.length;j++){
+    if(!blanks[j].getAttribute("data-filled")){ activeBlank = blanks[j]; blanks[j].classList.add("sel"); break; }
+  }
+}
+
+blanks.forEach(function(blank){
+  blank.addEventListener("click", function(){
+    /* return word to bank if already filled */
+    if(blank.getAttribute("data-filled")){
+      if(blank._chip){ blank._chip.classList.remove("used"); blank._chip = null; }
+      blank.textContent = "…";
+      blank.className = "blank";
+      blank.removeAttribute("data-filled");
+    }
+    blanks.forEach(function(b){ b.classList.remove("sel"); });
+    blank.classList.add("sel");
+    activeBlank = blank;
+    dialogueFeedback.className = "feedback";
+  });
+});
+
+document.getElementById("checkDialogue").addEventListener("click", function(){
+  var correctCount = 0, filled = 0;
+  blanks.forEach(function(b){
+    var val = b.getAttribute("data-filled");
+    if(val) filled++;
+    b.classList.remove("ok","no");
+    if(val && val === b.getAttribute("data-answer")){
+      b.classList.add("ok");
+      correctCount++;
+    }else if(val){
+      b.classList.add("no");
+    }
+  });
+  document.getElementById("dialogueScore").textContent = correctCount + " / 5 bagian benar";
+
+  if(filled < blanks.length){
+    dialogueFeedback.className = "feedback show info";
+    dialogueFeedback.innerHTML = '<span class="fb-ico">📝</span><span>Masih ada ' + (blanks.length - filled) +
+      ' kotak yang kosong. Lengkapi dulu semua bagian, ya.</span>';
+    return;
+  }
+  if(correctCount === blanks.length){
+    dialogueFeedback.className = "feedback show good";
+    dialogueFeedback.innerHTML = '<span class="fb-ico">🎉</span><span><b>Sempurna!</b> Dialog sudah lengkap dan benar semua. Perhatikan pola: <b>What\'s your name?</b> → <b>My name is …</b></span>';
+    if(!dialogueAwarded){ dialogueAwarded = true; addPoints(15); }
+    finishGame("dialogue");
+    confetti(55);
+  }else{
+    dialogueFeedback.className = "feedback show bad";
+    dialogueFeedback.innerHTML = '<span class="fb-ico">💡</span><span><b>' + correctCount + ' dari 5 benar.</b> Bagian yang bertanda merah perlu diperbaiki. Ingat: setelah <b>What\'s your …</b> jawabannya <b>My … is …</b></span>';
+  }
+});
+
+document.getElementById("resetDialogue").addEventListener("click", resetDialogueFill);
+
+/* ============================================================
+   10. ACTIVITY 4 — MULTIPLE CHOICE PRACTICE
+   ============================================================ */
+var MCQ_QUESTIONS = [
+  {q:"___ name is Bima. I am a new student here.",
+   options:["My","I","Me","Mine"], answer:0,
+   explain:"Kata <i>My</i> adalah <i>possessive adjective</i> yang harus diikuti kata benda (name)."},
+
+  {q:"Where ___ you from?",
+   options:["is","am","are","be"], answer:2,
+   explain:"Subjek <i>you</i> menggunakan <i>to be</i> “are”, sehingga kalimatnya: <i>Where are you from?</i>"},
+
+  {q:"Someone says, “Nice to meet you.” The best response is …",
+   options:["Nice to meet you too.","I am fine, thank you.","Yes, I am.","You are welcome."], answer:0,
+   explain:"Saat seseorang berkata <i>Nice to meet you</i>, balaslah dengan <i>Nice to meet you too</i> agar terdengar sopan dan natural."},
+
+  {q:"“What are your hobbies?” — The best answer is …",
+   options:["I like playing football and reading books.","I am fifteen years old.","My name is Leo.","I live in Makassar."], answer:0,
+   explain:"Pertanyaan tentang hobi harus dijawab dengan kegiatan yang disukai, misalnya <i>I like playing football</i>."},
+
+  {q:"Which sentence is used to introduce ANOTHER person?",
+   options:["This is my friend, Rani.","My name is Rani.","I am from Makassar.","Nice to meet you."], answer:0,
+   explain:"<i>This is my friend, Rani.</i> dipakai untuk memperkenalkan orang lain kepada pendengar."}
+];
+
+var mcqQuiz = createQuiz({
+  mount: document.getElementById("mcqWrap"),
+  questions: MCQ_QUESTIONS,
+  mode: "practice",
+  onAnswer: function(isRight){
+    if(isRight) addPoints(10);
+    var live = document.getElementById("mcqScore");
+    if(live) live.textContent = mcqQuiz.correct + " / " + MCQ_QUESTIONS.length + " benar";
+  },
+  onFinish: function(correct, total, log){
+    document.getElementById("mcqScore").textContent = correct + " / " + total + " benar";
+    var wrap = document.getElementById("mcqWrap");
+    wrap.innerHTML = "";
+    var done = el("div", "quiz-intro");
+    done.style.boxShadow = "none";
+    done.innerHTML =
+      '<div class="qi-emoji">' + (correct >= 4 ? "🌟" : correct >= 3 ? "👍" : "💪") + '</div>' +
+      '<h3>' + correct + ' / ' + total + ' jawaban benar</h3>' +
+      '<p>' + (correct === total
+        ? "Luar biasa! Kamu sudah memahami ungkapan introducing yourself dengan sangat baik."
+        : "Bagus, terus berlatih! Baca kembali bagian <b>Ungkapan</b> untuk memperkuat pemahamanmu.") + '</p>' +
+      '<div class="r-actions"><button class="btn btn-primary btn-sm" id="mcqAgain">↺ Ulangi</button></div>';
+    wrap.appendChild(done);
+    document.getElementById("mcqAgain").addEventListener("click", function(){ mcqQuiz.start(); });
+    finishGame("mcq");
+    confetti(45);
+  }
+});
+
+/* ---------- activity completion plumbing ---------- */
+function finishGame(name){
+  if(state.games[name]) return;
+  state.games[name] = true;
+  addPoints(20);
+  save();
+  markTabDone(name);
+  var all = ["matching","scramble","dialogue","mcq"].every(function(k){ return state.games[k]; });
+  if(all){
+    completeSection("activities");
+    toast("🏅 Semua latihan selesai! Lanjut ke Speaking Challenge.", "good");
+    confetti(70);
+  }else{
+    toast("✅ Aktivitas selesai! Pilih tab berikutnya.", "good");
+  }
+}
+
+function markTabDone(name){
+  var tab = document.querySelector('.act-tab[data-panel="' + name + '"]');
+  if(tab) tab.classList.add("finished");
+}
+
+/* ---------- activity tabs ---------- */
+function switchTab(name){
+  Array.prototype.forEach.call(document.querySelectorAll(".act-tab"), function(t){
+    t.classList.toggle("active", t.getAttribute("data-panel") === name);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(p){
+    p.classList.toggle("active", p.id === "panel-" + name);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".act-tab"), function(t){
+  t.addEventListener("click", function(){ switchTab(t.getAttribute("data-panel")); });
+});
+
+/* ============================================================
+   11. SPEAKING CHALLENGE
+   ============================================================ */
+var FRAMES = {
+  greet:[
+    "Good morning, everyone!",
+    "Hello, friends! My name is …",
+    "Hi! Nice to see you."
+  ],
+  info:[
+    "My name is … You can call me …",
+    "I'm … years old.",
+    "I'm from …, but I live in … now.",
+    "I'm a student of class …"
+  ],
+  close:[
+    "My hobby is …",
+    "I like … and …",
+    "Nice to meet you!",
+    "Thank you for listening."
+  ]
+};
+
+var CHECK_ITEMS = [
+  "Saya menyapa pendengar dengan suara yang jelas.",
+  "Saya menyebutkan nama lengkap dan nama panggilan.",
+  "Saya menyebutkan usia dan kota asal.",
+  "Saya menyebutkan minimal satu hobi.",
+  "Saya menutup perkenalan dengan “Nice to meet you”."
+];
+
+function renderFrames(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-frames]"), function(box){
+    var key = box.getAttribute("data-frames");
+    box.innerHTML = "";
+    (FRAMES[key] || []).forEach(function(text){
+      var row = el("button", "frame-row", esc(text) + '<span class="fr-play">🔊</span>');
+      row.addEventListener("click", function(){ speak(text.replace(/…/g, " Rani ").replace(/\s+/g," ").trim(), row.querySelector(".fr-play")); });
+      box.appendChild(row);
+    });
+  });
+}
+
+function renderChecklist(){
+  var box = document.getElementById("speakChecklist");
+  box.innerHTML = "";
+  CHECK_ITEMS.forEach(function(text, i){
+    var checked = state.speakChecks.indexOf(i) !== -1;
+    var b = el("button", "check-item" + (checked ? " checked" : ""),
+      '<span class="box">' + (checked ? "✓" : "") + '</span><span>' + esc(text) + '</span>');
+    b.addEventListener("click", function(){
+      var p = state.speakChecks.indexOf(i);
+      if(p === -1) state.speakChecks.push(i); else state.speakChecks.splice(p,1);
+      save();
+      renderChecklist();
+    });
+    box.appendChild(b);
+  });
+  var all = state.speakChecks.length === CHECK_ITEMS.length;
+  document.getElementById("finishSpeaking").disabled = !all;
+}
+
+document.getElementById("finishSpeaking").addEventListener("click", function(){
+  completeSection("speaking");
+  addPoints(25);
+  confetti(80);
+  toast("🎤 Tantangan berbicara selesai. Kerja bagus!", "good");
+});
+
+/* ---------- timer ---------- */
+var TOTAL_TIME = 60;
+var timeLeft = TOTAL_TIME;
+var timerInt = null;
+var timerArc = document.getElementById("timerArc");
+var timerNum = document.getElementById("timerNum");
+var timerHint = document.getElementById("timerHint");
+var CIRC = 402;
+
+function paintTimer(){
+  timerNum.textContent = timeLeft;
+  timerArc.style.strokeDashoffset = String(CIRC * (1 - timeLeft / TOTAL_TIME));
+  timerArc.style.transition = "stroke-dashoffset .95s linear";
+  timerArc.style.stroke = timeLeft <= 10 ? "#ff8a3d" : "#ffc93c";
+}
+
+document.getElementById("timerStart").addEventListener("click", function(){
+  var btn = this;
+  if(timerInt){ clearInterval(timerInt); timerInt = null; btn.textContent = "▶️ Lanjut"; return; }
+  if(timeLeft <= 0){ timeLeft = TOTAL_TIME; paintTimer(); }
+  btn.textContent = "⏸️ Pause";
+  timerHint.textContent = "Sedang berjalan… bicara dengan tenang dan percaya diri!";
+  timerInt = setInterval(function(){
+    timeLeft--;
+    paintTimer();
+    if(timeLeft <= 0){
+      clearInterval(timerInt); timerInt = null;
+      btn.textContent = "▶️ Start";
+      timerHint.textContent = "Waktu habis! Periksa daftar centang di samping, lalu selesaikan tantangan.";
+      toast("⏰ Waktu habis! Bagaimana hasilnya?", "good");
+    }
+  }, 1000);
+});
+
+document.getElementById("timerReset").addEventListener("click", function(){
+  if(timerInt){ clearInterval(timerInt); timerInt = null; }
+  timeLeft = TOTAL_TIME;
+  paintTimer();
+  timerHint.textContent = "Tekan Start, lalu mulai berbicara. Sampaikan semua informasi tentang dirimu.";
+  document.getElementById("timerStart").textContent = "▶️ Start";
+});
+
+/* ============================================================
+   12. FINAL QUIZ (10 graded questions)
+   ============================================================ */
+var QUIZ_QUESTIONS = [
+  {level:"Level 1 · Easy", q:"Hello, my name ___ Ayu Lestari.",
+   options:["is","are","am","be"], answer:0,
+   explain:"Subjek <i>my name</i> adalah orang ketiga tunggal, sehingga menggunakan <i>to be</i> “is”."},
+
+  {level:"Level 1 · Easy", q:"Where ___ you from?",
+   options:["is","are","am","does"], answer:1,
+   explain:"Subjek <i>you</i> selalu berpasangan dengan <i>to be</i> “are”."},
+
+  {level:"Level 2 · Easy", q:"Dika says, “Nice to meet you.” What is the best response?",
+   options:["Nice to meet you too.","I am sorry.","Yes, thank you.","See you later."], answer:0,
+   explain:"Balasan yang tepat dan sopan adalah <i>Nice to meet you too</i> (senang berkenalan denganmu juga)."},
+
+  {level:"Level 3 · Easy", q:"“How old are you?” — Choose the correct answer.",
+   options:["I have fifteen years old.","I am fifteen years old.","My age is fifteen years.","I am fifteen year."], answer:1,
+   explain:"Dalam Bahasa Inggris, usia dinyatakan dengan <i>to be</i>: <b>I am fifteen years old</b> (bukan <i>I have</i>)."},
+
+  {level:"Level 4 · Medium", q:"Sarah ___ from Bandung. She is my new classmate.",
+   options:["are","am","is","be"], answer:2,
+   explain:"Subjek <i>Sarah</i> (she) adalah orang ketiga tunggal, jadi menggunakan <i>is</i>."},
+
+  {level:"Level 5 · Medium", q:"This is Bima. ___ is my classmate.",
+   options:["She","He","It","They"], answer:1,
+   explain:"Bima adalah laki-laki, sehingga kata ganti yang tepat adalah <i>He</i>."},
+
+  {level:"Level 6 · Medium", q:"I'd like to ___ you to my sister, Rani.",
+   options:["introduce","introducing","introduced","introduction"], answer:0,
+   explain:"Setelah <i>would like to</i>, gunakan kata kerja bentuk dasar (verb-1): <i>introduce</i>."},
+
+  {level:"Level 7 · Hard", q:"What ___ your hobbies?",
+   options:["is","are","do","does"], answer:1,
+   explain:"<i>Hobbies</i> berbentuk jamak, sehingga menggunakan <i>are</i>: <i>What are your hobbies?</i>"},
+
+  {level:"Level 8 · Hard", q:"Which sentence is grammatically correct?",
+   options:["My name Rani and I from Makassar.","I am name Rani and I am from Makassar.","My name is Rani and I am from Makassar.","My name is Rani and I from Makassar."], answer:2,
+   explain:"Kalimat yang benar memakai <i>to be</i> pada kedua klausa: <b>My name is Rani and I am from Makassar.</b>"},
+
+  {level:"Level 10 · Hard", q:"Have you ___ my cousin, Dika? He is in class X-1.",
+   options:["meet","met","meeting","meets"], answer:1,
+   explain:"Pola <i>present perfect</i> adalah <i>have/has + past participle</i>, sehingga bentuk yang benar adalah <i>met</i>."}
+];
+
+var quizMount = document.getElementById("quizMount");
+var finalQuiz = createQuiz({
+  mount: quizMount,
+  questions: QUIZ_QUESTIONS,
+  mode: "final",
+  onAnswer: function(isRight){
+    if(isRight) addPoints(10);
+    var live = document.getElementById("quizLiveScore");
+    if(live) live.textContent = finalQuiz.correct + " benar";
+  },
+  onFinish: function(correct, total, log){ showResult(correct, total, log); }
+});
+
+function refreshQuizIntro(){
+  var intro = document.getElementById("quizIntro");
+  if(state.quizBest){
+    var p = intro.querySelector(".qi-facts");
+    if(p && !p.querySelector(".best")){
+      var f = el("div", "qi-fact best", "🏅 Skor terbaik: " + state.quizBest.score + "/" + state.quizBest.total);
+      p.appendChild(f);
+    }
+  }
+}
+
+document.getElementById("startQuiz").addEventListener("click", function(){
+  document.getElementById("quizIntro").style.display = "none";
+  document.getElementById("quizResult").style.display = "none";
+  document.getElementById("quizAfter").style.display = "none";
+  document.getElementById("quizRunner").style.display = "block";
+  document.getElementById("quizLiveScore").textContent = "0 benar";
+  finalQuiz.start();
+});
+
+function showResult(correct, total, log){
+  var pct = Math.round(correct / total * 100);
+  var headline, sub, emoji;
+  if(pct === 100){ emoji = "🏆"; headline = "Perfect Score!"; sub = "Luar biasa! Kamu menguasai materi introducing yourself and others dengan sangat baik."; }
+  else if(pct >= 80){ emoji = "🌟"; headline = "Excellent Work!"; sub = "Hebat! Pemahamanmu sudah sangat baik. Periksa pembahasan untuk soal yang terlewat, ya."; }
+  else if(pct >= 60){ emoji = "👍"; headline = "Good Job!"; sub = "Bagus! Kamu sudah memahami sebagian besar materi. Baca kembali bagian Ungkapan untuk memperkuat pemahaman."; }
+  else { emoji = "💪"; headline = "Keep Practicing!"; sub = "Jangan menyerah! Pelajari kembali kosakata dan ungkapan, lalu coba quiz ini sekali lagi."; }
+
+  var rc = document.getElementById("quizResult");
+  var reviewHtml = log.map(function(item, i){
+    var q = item.q;
+    var letters = ["A","B","C","D"];
+    return '<div class="review-item ' + (item.right ? "ok" : "no") + '">' +
+      '<div class="review-q"><span class="rn">' + (i+1) + '</span><span>' + esc(q.q) + '</span></div>' +
+      '<div class="review-ans">' +
+        '<span class="' + (item.right ? "yes" : "nope") + '">Your answer: ' + letters[item.chosen] + '. ' + esc(q.options[item.chosen]) + '</span>' +
+        (item.right ? "" : '<span class="yes">Correct answer: ' + letters[q.answer] + '. ' + esc(q.options[q.answer]) + '</span>') +
+      '</div>' +
+      '<div class="review-exp"><b>Pembahasan:</b> ' + (q.explain || "") + '</div>' +
+    '</div>';
+  }).join("");
+
+  rc.innerHTML =
+    '<div class="ring-wrap">' +
+      '<svg width="186" height="186" viewBox="0 0 186 186">' +
+        '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#ffc93c"/>' +
+        '</linearGradient></defs>' +
+        '<circle cx="93" cy="93" r="78" fill="none" stroke="#eaf1ff" stroke-width="15"/>' +
+        '<circle id="scoreArc" cx="93" cy="93" r="78" fill="none" stroke="url(#ringGrad)" stroke-width="15" ' +
+          'stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490" ' +
+          'style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)"/>' +
+      '</svg>' +
+      '<div class="ring-center"><div><div class="big">' + correct + '/' + total + '</div><div class="small">Final Score</div></div></div>' +
+    '</div>' +
+    '<div style="font-size:34px;line-height:1;margin-bottom:8px">' + emoji + '</div>' +
+    '<h3>' + headline + '</h3>' +
+    '<p class="r-sub">' + sub + '</p>' +
+    '<div class="r-stats">' +
+      '<div class="r-stat"><b>' + pct + '%</b><span>Persentase</span></div>' +
+      '<div class="r-stat"><b>' + correct + '</b><span>Benar</span></div>' +
+      '<div class="r-stat"><b>' + (total - correct) + '</b><span>Salah</span></div>' +
+      '<div class="r-stat"><b>' + (correct * 10) + '</b><span>Poin</span></div>' +
+    '</div>' +
+    '<div class="r-actions">' +
+      '<button class="btn btn-primary btn-sm" id="retryQuiz">🔁 Ulangi Quiz</button>' +
+      '<button class="btn btn-ghost btn-sm" data-goto="expressions">📚 Ulangi Materi</button>' +
+      '<button class="btn btn-ghost btn-sm" data-goto="home">🏠 Beranda</button>' +
+    '</div>' +
+    '<div class="review">' +
+      '<h4>📋 Pembahasan Jawaban</h4>' + reviewHtml +
+    '</div>';
+
+  document.getElementById("quizRunner").style.display = "none";
+  rc.style.display = "block";
+  document.getElementById("quizAfter").style.display = "flex";
+
+  /* persist best score */
+  if(!state.quizBest || correct > state.quizBest.score){
+    state.quizBest = {score:correct, total:total, date:new Date().toISOString().slice(0,10)};
+  }
+  save();
+
+  /* animate ring */
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      var arc = document.getElementById("scoreArc");
+      if(arc) arc.style.strokeDashoffset = String(490 * (1 - correct / total));
+    }, 120);
+  });
+
+  document.getElementById("retryQuiz").addEventListener("click", function(){
+    rc.style.display = "none";
+    document.getElementById("quizAfter").style.display = "none";
+    document.getElementById("quizIntro").style.display = "block";
+    refreshQuizIntro();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  completeSection("quiz", {silent:true});
+  if(pct >= 60) confetti(110); else confetti(40);
+  toast("🏆 Quiz selesai! Skor kamu " + correct + "/" + total, pct >= 60 ? "good" : "bad");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ============================================================
+   13. INIT
+   ============================================================ */
+function init(){
+  renderVocab();
+  renderExpressions();
+  renderDialogue();
+  renderFrames();
+  renderChecklist();
+  renderMatching();
+  renderScramble();
+  resetDialogueFill();
+  mcqQuiz.start();
+
+  /* restore activity badges */
+  ["matching","scramble","dialogue","mcq"].forEach(function(k){
+    if(state.games[k]) markTabDone(k);
+  });
+
+  goTo("home", {silent:true});
+  updateUI();
+  paintTimer();
+}
+init();
+
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a647e89e0cb9a603',t:'MTc5NjM1Njg3Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a647e89e0cb9a603',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
